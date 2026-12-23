@@ -818,3 +818,11 @@ def put_state(state: dict[str, Any], user: dict[str, str] = Depends(require_user
             (user["id"], serialized, now),
         )
     return {"initialized": True, "updatedAt": now}
+
+
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
+dist = Path(__file__).resolve().parent.parent / "dist"
+if dist.is_dir():
+    app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")
