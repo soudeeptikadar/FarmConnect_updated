@@ -1,0 +1,826 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders, Smart Matching &amp; Delivery Tracking — FarmConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ef23fe60d02e083c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#1B5E36',
+        'fresh-green': '#4CAF50',
+        'soft-off-white': '#F8FAF6',
+        'warm-yellow': '#F4C95D',
+        'dark-charcoal': '#202820',
+        'pure-white': '#FFFFFF',
+        'success': '#1B5E36',
+        'warning': '#957203',
+        'light-primary': '#1B5E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C3FFCF',
+        'light-on-primary-container': '#00391B',
+        'light-secondary': '#006E1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAF3E8',
+        'light-on-secondary-container': '#09522B',
+        'light-tertiary': '#775A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F4C95D',
+        'light-on-tertiary-container': '#202820',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF6',
+        'light-on-background': '#202820',
+        'light-surface': '#F8FAF6',
+        'light-surface-dim': '#D8DBD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F0',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E1E3DF',
+        'light-on-surface': '#202820',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#707970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1ED',
+        'light-inverse-primary': '#92D6A3',
+        'dark-primary': '#92D6A3',
+        'dark-on-primary': '#00391B',
+        'dark-primary-container': '#1B5E36',
+        'dark-on-primary-container': '#C3FFCF',
+        'dark-secondary': '#78DC77',
+        'dark-on-secondary': '#00390A',
+        'dark-secondary-container': '#09522B',
+        'dark-on-secondary-container': '#C8FFC0',
+        'dark-tertiary': '#F4C95D',
+        'dark-on-tertiary': '#202820',
+        'dark-tertiary-container': '#5A4400',
+        'dark-on-tertiary-container': '#FFDF97',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E1E3DF',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1A',
+        'dark-surface-container': '#1D201E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E1E3DF',
+        'dark-surface-variant': '#404941',
+        'dark-on-surface-variant': '#C0C9BE',
+        'dark-outline': '#8A9389',
+        'dark-outline-variant': '#404941',
+        'dark-inverse-surface': '#E1E3DF',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#296A41',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="#orders" class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+          </span>
+          <div>
+            <span class="font-headline text-title-lg text-light-on-surface block leading-tight">FarmConnect</span>
+            <span class="text-label-sm text-light-primary hidden sm:block">Admin Portal</span>
+          </div>
+        </a>
+
+        <nav aria-label="Administrator navigation" class="hidden md:flex items-center gap-6">
+          <a href="#orders" class="text-label-lg text-light-primary font-semibold">Orders &amp; Matching</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button id="lang-toggle" type="button" aria-label="Switch language" class="min-h-[48px] px-3.5 rounded-md border border-light-outline-variant bg-light-surface-container-low text-label-md text-light-on-surface hover:bg-light-secondary-container inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">translate</span>
+            <span id="lang-label" data-design-text-token="label-md">हिन्दी</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="orders" class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-6 py-6 pb-20 flex flex-col gap-6">
+
+      <!-- Page Header & Status Tabs -->
+      <section class="flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 id="page-title" class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">
+              Orders, Smart Matching &amp; Delivery
+            </h1>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant mt-0.5">
+              Track partial farmer offers, escrow payments, and live delivery OTP verification.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+            <div role="tablist" aria-label="Account view switcher" class="inline-flex p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 gap-1">
+              <button role="tab" id="view-role-buyer" aria-selected="true" class="min-h-[44px] px-3.5 rounded-sm bg-light-primary text-light-on-primary text-label-md font-semibold cursor-pointer">Buyer View</button>
+              <button role="tab" id="view-role-farmer" aria-selected="false" class="min-h-[44px] px-3.5 rounded-sm text-light-on-surface-variant text-label-md font-semibold cursor-pointer">Farmer View</button>
+            </div>
+            <span class="px-3 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md font-semibold">
+              4 Active Demand Orders
+            </span>
+          </div>
+        </div>
+
+        <!-- Order Status Tabs -->
+        <div id="status-tabs" role="tablist" aria-label="Order status filters" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button role="tab" data-filter="all" aria-selected="true" class="min-h-[48px] px-4 py-2 rounded-full bg-light-primary text-light-on-primary text-label-md font-semibold shrink-0 cursor-pointer">
+            All Orders (4)
+          </button>
+          <button role="tab" data-filter="pending" aria-selected="false" class="min-h-[48px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary text-label-md font-semibold shrink-0 cursor-pointer">
+            Pending (1)
+          </button>
+          <button role="tab" data-filter="partly" aria-selected="false" class="min-h-[48px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary text-label-md font-semibold shrink-0 cursor-pointer">
+            Partly Filled (1)
+          </button>
+          <button role="tab" data-filter="filled" aria-selected="false" class="min-h-[48px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary text-label-md font-semibold shrink-0 cursor-pointer">
+            Filled (0)
+          </button>
+          <button role="tab" data-filter="transit" aria-selected="false" class="min-h-[48px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary text-label-md font-semibold shrink-0 cursor-pointer">
+            In Transit (1)
+          </button>
+          <button role="tab" data-filter="completed" aria-selected="false" class="min-h-[48px] px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary text-label-md font-semibold shrink-0 cursor-pointer">
+            Completed (1)
+          </button>
+        </div>
+      </section>
+
+      <!-- Two-Column Master-Detail Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Order Summary Cards -->
+        <section id="order-list" aria-label="Order summary list" class="lg:col-span-5 flex flex-col gap-3">
+
+          <!-- Selected Order Card 1: Partly Filled + Held -->
+          <article data-status="partly" data-id="FC-ORD-4829" data-status-label="Partly Filled" data-title="120 Quintals Red Nashik Onion" data-price="₹2,600 / qtl" data-delivery="Gultekdi, Pune" data-demand="120" data-accepted="75" data-escrow="Escrow Payment: Held (₹1,95,000)" class="bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-4 shadow-[0_2px_8px_rgba(32,40,32,0.06)] flex flex-col gap-3 cursor-pointer transition-colors">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-mono-md text-light-primary">FC-ORD-4829</span>
+                <h2 class="font-headline text-title-md text-light-on-surface mt-0.5">Red Nashik Onion (Grade A)</h2>
+                <p class="text-body-md text-light-on-surface-variant">FreshMart Retail • Pune, MH</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm font-semibold shrink-0">
+                Partly Filled
+              </span>
+            </div>
+
+            <!-- Fulfillment Progress -->
+            <div>
+              <div class="flex items-center justify-between text-label-sm mb-1">
+                <span class="text-light-on-surface-variant">Accepted: 75 / 120 Quintals</span>
+                <span class="text-light-primary font-semibold tabular-nums">62%</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-light-surface-container-high overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full w-[62%]"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-light-surface-container-high text-label-sm">
+              <span class="inline-flex items-center gap-1 text-light-primary font-semibold">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                Payment: Held (₹1,95,000)
+              </span>
+              <span class="text-light-on-surface-variant">Target: ₹2,600/qtl</span>
+            </div>
+          </article>
+
+          <!-- Order Card 2: In Transit + Held -->
+          <article data-status="transit" data-id="FC-ORD-4821" data-status-label="In Transit" data-title="45 Quintals Desi Potato (Jyoti)" data-price="₹2,150 / qtl" data-delivery="Bhopal, MP" data-demand="45" data-accepted="45" data-escrow="Escrow Payment: Held (₹96,750)" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 hover:border-light-primary/60 transition-colors flex flex-col gap-3 cursor-pointer">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">FC-ORD-4821</span>
+                <h2 class="font-headline text-title-md text-light-on-surface mt-0.5">Desi Potato (Jyoti)</h2>
+                <p class="text-body-md text-light-on-surface-variant">Annapurna Foods • Bhopal, MP</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-semibold shrink-0">
+                In Transit
+              </span>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-label-sm mb-1">
+                <span class="text-light-on-surface-variant">Accepted: 45 / 45 Quintals</span>
+                <span class="text-light-secondary font-semibold tabular-nums">100%</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-light-surface-container-high overflow-hidden">
+                <div class="h-full bg-fresh-green rounded-full w-full"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-light-surface-container-high text-label-sm">
+              <span class="inline-flex items-center gap-1 text-light-primary font-semibold">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                Payment: Held (₹96,750)
+              </span>
+              <span class="text-light-on-surface-variant">ETA: Today 5:30 PM</span>
+            </div>
+          </article>
+
+          <!-- Order Card 3: Completed + Released -->
+          <article data-status="completed" data-id="FC-ORD-4810" data-status-label="Completed" data-title="90 Quintals Sharbati Wheat" data-price="₹2,950 / qtl" data-delivery="Indore, MP" data-demand="90" data-accepted="90" data-escrow="Escrow Payment: Released (₹2,65,500)" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 hover:border-light-primary/60 transition-colors flex flex-col gap-3 cursor-pointer">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">FC-ORD-4810</span>
+                <h2 class="font-headline text-title-md text-light-on-surface mt-0.5">Sharbati Wheat (Grade A+)</h2>
+                <p class="text-body-md text-light-on-surface-variant">Deccan Mills • Indore, MP</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-semibold shrink-0">
+                Completed
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-light-surface-container-high text-label-sm">
+              <span class="inline-flex items-center gap-1 text-light-secondary font-semibold">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                Payment: Released (₹2,65,500)
+              </span>
+              <span class="text-light-on-surface-variant">90 / 90 qtl</span>
+            </div>
+          </article>
+
+          <!-- Order Card 4: Pending / Refunded state example -->
+          <article data-status="pending" data-id="FC-ORD-4798" data-status-label="Pending" data-title="30 Quintals Hybrid Red Tomato" data-price="₹1,850 / qtl" data-delivery="Agra, UP" data-demand="30" data-accepted="0" data-escrow="Escrow Payment: Refunded (Expired lot)" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 hover:border-light-primary/60 transition-colors flex flex-col gap-3 cursor-pointer">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">FC-ORD-4798</span>
+                <h2 class="font-headline text-title-md text-light-on-surface mt-0.5">Hybrid Red Tomato</h2>
+                <p class="text-body-md text-light-on-surface-variant">SpiceRoute Hotels • Agra, UP</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-surface-container-high text-light-on-surface-variant text-label-sm font-semibold shrink-0">
+                Pending
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-light-surface-container-high text-label-sm">
+              <span class="inline-flex items-center gap-1 text-light-on-surface-variant font-semibold">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">replay</span>
+                Payment: Refunded (Expired lot)
+              </span>
+              <span class="text-light-on-surface-variant">0 / 30 qtl</span>
+            </div>
+          </article>
+
+          <div id="orders-empty" class="hidden bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-6 text-center text-body-md text-light-on-surface-variant">
+            No orders in this status right now.
+          </div>
+
+        </section>
+
+        <!-- Right Column: Detailed Order Matching, Offers, Timeline & OTP -->
+        <section aria-label="Selected order details" class="lg:col-span-7 flex flex-col gap-5">
+
+          <!-- Order Fulfillment & Payment Summary -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="d-id" class="font-mono text-mono-md text-light-primary">FC-ORD-4829</span>
+                  <span id="d-status" class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm font-semibold">Partly Filled</span>
+                </div>
+                <h2 id="d-title" class="font-headline text-headline-md text-light-on-surface mt-1">120 Quintals Red Nashik Onion</h2>
+              </div>
+              <div class="text-left sm:text-right">
+                <span id="d-price" class="font-headline text-title-lg text-light-primary tabular-nums">₹2,600 / qtl</span>
+                <p id="d-delivery" class="text-label-sm text-light-on-surface-variant">Delivery: Gultekdi, Pune</p>
+              </div>
+            </div>
+
+            <!-- Demand vs Accepted Progress Bar -->
+            <div class="bg-light-surface-container-low rounded-md p-4 border border-light-outline-variant/40">
+              <div class="grid grid-cols-3 gap-3 mb-3">
+                <div>
+                  <span class="text-label-sm text-light-on-surface-variant block">Demand Qty</span>
+                  <span id="d-demand" class="font-headline text-title-md text-light-on-surface tabular-nums">120 qtl</span>
+                </div>
+                <div>
+                  <span class="text-label-sm text-light-on-surface-variant block">Accepted Qty</span>
+                  <span id="d-accepted" class="font-headline text-title-md text-light-primary tabular-nums">75 qtl</span>
+                </div>
+                <div>
+                  <span class="text-label-sm text-light-on-surface-variant block">Remaining</span>
+                  <span id="d-remaining" class="font-headline text-title-md text-light-tertiary tabular-nums">45 qtl</span>
+                </div>
+              </div>
+              <div class="h-3 w-full rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div id="d-bar" class="h-full bg-light-primary rounded-full transition-all duration-300" style="width: 62%"></div>
+              </div>
+            </div>
+
+            <!-- Payment Status Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-md bg-light-secondary-container/60 border border-light-primary/20">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">account_balance_wallet</span>
+                <div>
+                  <p id="d-escrow" class="text-label-md text-light-on-secondary-container font-semibold">Escrow Payment: Held (₹1,95,000)</p>
+                  <p class="text-label-sm text-light-on-secondary-container/90">Released to farmers automatically after OTP delivery confirmation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Individual Farmer Offers (Buyer Review on Active Demand Orders) -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-lg text-light-on-surface">Individual Farmer Offers</h3>
+              <span id="offers-count" class="text-label-sm text-light-on-surface-variant">2 offers submitted</span>
+            </div>
+
+            <div id="offers-list" class="flex flex-col gap-3">
+              <!-- Offer 1: Buyer Approved -->
+              <div class="border border-light-outline-variant/60 rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-headline text-title-md text-light-on-surface">Suresh Pawar</span>
+                    <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-semibold">Buyer Approved</span>
+                  </div>
+                  <p class="text-body-md text-light-on-surface-variant mt-0.5">Nashik, MH • 45 Quintals @ ₹2,580 / qtl (₹1,16,100)</p>
+                </div>
+                <span class="text-label-md text-light-primary font-semibold inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>Confirmed
+                </span>
+              </div>
+
+              <!-- Offer 2: Submitted (Buyer Approve / Reject in Buyer View; Read-only in Farmer View) -->
+              <div id="offer-vikram" class="border border-light-primary/40 bg-light-surface-container-low/50 rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-headline text-title-md text-light-on-surface">Vikram Jadhav</span>
+                    <span id="offer-vikram-badge" class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm font-semibold">Submitted</span>
+                  </div>
+                  <p class="text-body-md text-light-on-surface-variant mt-0.5">Lasalgaon, MH • 30 Quintals @ ₹2,600 / qtl (₹78,000)</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div id="offer-vikram-buyer-actions" class="buyer-only-actions flex items-center gap-2">
+                    <button id="btn-reject-vikram" type="button" class="min-h-[48px] px-4 py-2 rounded-md border border-light-error text-light-error hover:bg-light-error-container/30 text-label-md font-semibold cursor-pointer">
+                      Reject
+                    </button>
+                    <button id="btn-approve-vikram" type="button" class="min-h-[48px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">
+                      Approve
+                    </button>
+                  </div>
+                  <span class="farmer-only-status hidden text-label-md text-light-on-tertiary-container font-semibold inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hourglass_top</span>Pending Buyer Review
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Farmer Quick Offer Submission (Visible in Farmer View) -->
+            <div id="farmer-offer-form" class="hidden border-t border-light-surface-container-high pt-4">
+              <p class="text-label-md text-light-on-surface mb-2">Farmer Offer Submission (45 qtl remaining)</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="quick-offer-qty" type="number" inputmode="numeric" placeholder="Qty (Quintals)" value="45" aria-label="Offer quantity in quintals" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md font-mono">
+                <input id="quick-offer-price" type="number" inputmode="numeric" placeholder="Price (₹ / qtl)" value="2590" aria-label="Offer price per quintal" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md font-mono">
+                <button id="quick-offer-btn" type="button" class="min-h-[48px] px-4 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold transition-colors cursor-pointer">
+                  Submit Offer
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Smart Farmer Matching Recommendations -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">auto_awesome</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface">Smart Farmer Matches (for remaining 45 qtl)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="border border-light-outline-variant/60 rounded-md p-3.5 flex flex-col gap-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="font-headline text-title-md text-light-on-surface">Prakash Shinde</h4>
+                    <p class="text-label-sm text-light-on-surface-variant">Pimpalgaon • 42 km away</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">98% Match</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-label-sm">
+                  <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface">Grade A Fit</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-primary font-semibold">₹2,590/qtl</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface">4.9 ★ Reliable</span>
+                </div>
+                <button type="button" data-request-offer="Prakash Shinde" class="min-h-[48px] w-full rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+                  Request Offer
+                </button>
+              </div>
+
+              <div class="border border-light-outline-variant/60 rounded-md p-3.5 flex flex-col gap-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="font-headline text-title-md text-light-on-surface">Ganesh More</h4>
+                    <p class="text-label-sm text-light-on-surface-variant">Sinnar • 58 km away</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">94% Match</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-label-sm">
+                  <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface">Grade A Fit</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-primary font-semibold">₹2,600/qtl</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface">4.8 ★ Reliable</span>
+                </div>
+                <button type="button" data-request-offer="Ganesh More" class="min-h-[48px] w-full rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+                  Request Offer
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery Timeline & OTP Delivery Confirmation -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col gap-5">
+            <div>
+              <h3 class="font-headline text-title-lg text-light-on-surface">Delivery Timeline</h3>
+              <p class="text-body-md text-light-on-surface-variant">Batch 1 (45 qtl from Suresh Pawar) • Truck MH-15-TR-4410</p>
+            </div>
+
+            <!-- 4-Step Timeline -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="flex items-center gap-2 p-2.5 rounded-md bg-light-secondary-container/60">
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">check_circle</span>
+                <div>
+                  <p class="text-label-md text-light-on-surface font-semibold">Accepted</p>
+                  <p class="text-label-sm text-light-on-surface-variant">Nov 27, 10:15 AM</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 p-2.5 rounded-md bg-light-secondary-container/60">
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">check_circle</span>
+                <div>
+                  <p class="text-label-md text-light-on-surface font-semibold">Picked Up</p>
+                  <p class="text-label-sm text-light-on-surface-variant">Nov 28, 7:30 AM</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 p-2.5 rounded-md bg-light-tertiary-container/60 border border-warm-yellow">
+                <span class="material-symbols-outlined text-light-on-tertiary-container text-[20px]" aria-hidden="true">local_shipping</span>
+                <div>
+                  <p class="text-label-md text-light-on-tertiary-container font-semibold">In Transit</p>
+                  <p class="text-label-sm text-light-on-tertiary-container/80">ETA 5:30 PM</p>
+                </div>
+              </div>
+              <div id="step-delivered" class="flex items-center gap-2 p-2.5 rounded-md bg-light-surface-container-low">
+                <span id="step-delivered-icon" class="material-symbols-outlined text-light-outline text-[20px]" aria-hidden="true">radio_button_unchecked</span>
+                <div>
+                  <p id="step-delivered-title" class="text-label-md text-light-on-surface-variant font-semibold">Delivered</p>
+                  <p id="step-delivered-note" class="text-label-sm text-light-on-surface-variant">Awaiting OTP</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- OTP Delivery Confirmation -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant/60 rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h4 class="font-headline text-title-md text-light-on-surface">OTP Delivery Confirmation</h4>
+                <p class="text-body-md text-light-on-surface-variant">Enter the 4-digit delivery OTP shared at unloading to release escrow payment.</p>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <input id="otp-input" type="text" inputmode="numeric" maxlength="4" value="4829" aria-label="4-digit delivery OTP" class="min-h-[48px] w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-center font-mono text-title-lg tracking-widest text-light-on-surface focus:border-light-primary">
+                <button id="confirm-delivery-btn" type="button" class="min-h-[48px] px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">
+                  Confirm Delivery
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-lg bg-forest-green text-light-on-primary text-label-md font-semibold shadow-lg"></div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      // Status filter tabs
+      const tabs = document.querySelectorAll('#status-tabs button[data-filter]');
+      const orderCards = document.querySelectorAll('#order-list article[data-status]');
+      const emptyBox = document.getElementById('orders-empty');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.filter;
+          tabs.forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'min-h-[48px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md font-semibold shrink-0 cursor-pointer'
+              : 'min-h-[48px] px-4 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-md hover:bg-light-surface-container-low shrink-0 cursor-pointer';
+          });
+
+          let visibleCount = 0;
+          orderCards.forEach(card => {
+            const show = filter === 'all' || card.dataset.status === filter;
+            card.classList.toggle('hidden', !show);
+            if (show) visibleCount++;
+          });
+          emptyBox.classList.toggle('hidden', visibleCount > 0);
+        });
+      });
+
+      // Order selection updates right-hand summary panel
+      const dId = document.getElementById('d-id');
+      const dStatus = document.getElementById('d-status');
+      const dTitle = document.getElementById('d-title');
+      const dPrice = document.getElementById('d-price');
+      const dDelivery = document.getElementById('d-delivery');
+      const dDemand = document.getElementById('d-demand');
+      const dAccepted = document.getElementById('d-accepted');
+      const dRemaining = document.getElementById('d-remaining');
+      const dBar = document.getElementById('d-bar');
+      const dEscrow = document.getElementById('d-escrow');
+
+      orderCards.forEach(card => {
+        card.addEventListener('click', () => {
+          orderCards.forEach(c => {
+            c.classList.remove('border-2', 'border-light-primary');
+            c.classList.add('border', 'border-light-outline-variant/60');
+          });
+          card.classList.remove('border', 'border-light-outline-variant/60');
+          card.classList.add('border-2', 'border-light-primary');
+
+          const demand = Number(card.dataset.demand || 0);
+          const accepted = Number(card.dataset.accepted || 0);
+          const remaining = Math.max(0, demand - accepted);
+          const pct = demand > 0 ? Math.round((accepted / demand) * 100) : 0;
+
+          dId.textContent = card.dataset.id;
+          dStatus.textContent = card.dataset.statusLabel;
+          dTitle.textContent = card.dataset.title;
+          dPrice.textContent = card.dataset.price;
+          dDelivery.textContent = 'Delivery: ' + card.dataset.delivery;
+          dDemand.textContent = demand + ' qtl';
+          dAccepted.textContent = accepted + ' qtl';
+          dRemaining.textContent = remaining + ' qtl';
+          dBar.style.width = pct + '%';
+          dEscrow.textContent = card.dataset.escrow;
+        });
+      });
+
+      // Account View Switcher (Buyer View vs Farmer View)
+      let currentView = 'buyer';
+      const viewBuyerBtn = document.getElementById('view-role-buyer');
+      const viewFarmerBtn = document.getElementById('view-role-farmer');
+      const farmerOfferForm = document.getElementById('farmer-offer-form');
+
+      function applyAccountView(role) {
+        currentView = role;
+        const isBuyer = role === 'buyer';
+
+        if (viewBuyerBtn && viewFarmerBtn) {
+          viewBuyerBtn.setAttribute('aria-selected', isBuyer ? 'true' : 'false');
+          viewBuyerBtn.className = isBuyer
+            ? 'min-h-[44px] px-3.5 rounded-sm bg-light-primary text-light-on-primary text-label-md font-semibold cursor-pointer'
+            : 'min-h-[44px] px-3.5 rounded-sm text-light-on-surface-variant text-label-md font-semibold cursor-pointer';
+
+          viewFarmerBtn.setAttribute('aria-selected', !isBuyer ? 'true' : 'false');
+          viewFarmerBtn.className = !isBuyer
+            ? 'min-h-[44px] px-3.5 rounded-sm bg-light-primary text-light-on-primary text-label-md font-semibold cursor-pointer'
+            : 'min-h-[44px] px-3.5 rounded-sm text-light-on-surface-variant text-label-md font-semibold cursor-pointer';
+        }
+
+        document.querySelectorAll('.buyer-only-actions').forEach(el => el.classList.toggle('hidden', !isBuyer));
+        document.querySelectorAll('.farmer-only-status').forEach(el => el.classList.toggle('hidden', isBuyer));
+        if (farmerOfferForm) farmerOfferForm.classList.toggle('hidden', isBuyer);
+      }
+
+      viewBuyerBtn?.addEventListener('click', () => {
+        applyAccountView('buyer');
+        showToast('Switched to Buyer View — review active demand offers');
+      });
+      viewFarmerBtn?.addEventListener('click', () => {
+        applyAccountView('farmer');
+        showToast('Switched to Farmer View — submit partial offers');
+      });
+
+      // Buyer-Only Approve / Reject for Vikram Jadhav
+      const approveVikramBtn = document.getElementById('btn-approve-vikram');
+      const rejectVikramBtn = document.getElementById('btn-reject-vikram');
+      const vikramBadge = document.getElementById('offer-vikram-badge');
+      const vikramBuyerActions = document.getElementById('offer-vikram-buyer-actions');
+
+      approveVikramBtn?.addEventListener('click', () => {
+        vikramBadge.textContent = 'Buyer Approved';
+        vikramBadge.className = 'px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-semibold';
+        vikramBuyerActions.innerHTML = '<span class="text-label-md text-light-primary font-semibold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>Confirmed</span>';
+        dAccepted.textContent = '105 qtl';
+        dRemaining.textContent = '15 qtl';
+        dBar.style.width = '88%';
+        showToast('Offer from Vikram Jadhav approved (30 qtl added)');
+      });
+
+      rejectVikramBtn?.addEventListener('click', () => {
+        vikramBadge.textContent = 'Rejected';
+        vikramBadge.className = 'px-2 py-0.5 rounded-full bg-light-error-container text-light-error text-label-sm font-semibold';
+        vikramBuyerActions.innerHTML = '<span class="text-label-md text-light-error font-semibold">Rejected</span>';
+        showToast('Offer from Vikram Jadhav rejected');
+      });
+
+      // Quick Farmer Offer Submission (Submitted -> Buyer reviews in Buyer View)
+      const quickOfferBtn = document.getElementById('quick-offer-btn');
+      const offersList = document.getElementById('offers-list');
+      const offersCount = document.getElementById('offers-count');
+      if (quickOfferBtn && offersList) {
+        quickOfferBtn.addEventListener('click', () => {
+          const qty = Number(document.getElementById('quick-offer-qty').value);
+          const price = Number(document.getElementById('quick-offer-price').value);
+          if (!qty || qty <= 0 || !price || price <= 0) {
+            showToast('Enter a valid quantity and price');
+            return;
+          }
+          const total = (qty * price).toLocaleString('en-IN');
+          const card = document.createElement('div');
+          card.className = 'border border-light-primary/40 bg-light-surface-container-low/50 rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          const isBuyer = currentView === 'buyer';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-headline text-title-md text-light-on-surface">Ramesh Patel (You)</span>
+                <span data-badge class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm font-semibold">Submitted</span>
+              </div>
+              <p class="text-body-md text-light-on-surface-variant mt-0.5">Indore, MP • ${qty} Quintals @ ₹${price.toLocaleString('en-IN')} / qtl (₹${total})</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="buyer-only-actions ${isBuyer ? '' : 'hidden'} flex items-center gap-2">
+                <button type="button" data-reject class="min-h-[48px] px-4 py-2 rounded-md border border-light-error text-light-error hover:bg-light-error-container/30 text-label-md font-semibold cursor-pointer">Reject</button>
+                <button type="button" data-approve class="min-h-[48px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">Approve</button>
+              </div>
+              <span class="farmer-only-status ${isBuyer ? 'hidden' : ''} text-label-md text-light-on-tertiary-container font-semibold inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hourglass_top</span>Pending Buyer Review
+              </span>
+            </div>
+          `;
+          const badge = card.querySelector('[data-badge]');
+          const actions = card.querySelector('.buyer-only-actions');
+          card.querySelector('[data-approve]')?.addEventListener('click', () => {
+            badge.textContent = 'Buyer Approved';
+            badge.className = 'px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-semibold';
+            actions.innerHTML = '<span class="text-label-md text-light-primary font-semibold inline-flex items-center gap-1"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>Confirmed</span>';
+            showToast('Offer approved');
+          });
+          card.querySelector('[data-reject]')?.addEventListener('click', () => {
+            badge.textContent = 'Rejected';
+            badge.className = 'px-2 py-0.5 rounded-full bg-light-error-container text-light-error text-label-sm font-semibold';
+            actions.innerHTML = '<span class="text-label-md text-light-error font-semibold">Rejected</span>';
+            showToast('Offer rejected');
+          });
+          offersList.appendChild(card);
+          if (offersCount) {
+            offersCount.textContent = offersList.children.length + ' offers submitted';
+          }
+          showToast(`Offer submitted (${qty} qtl @ ₹${price}/qtl) for Buyer review`);
+        });
+      }
+
+      // Smart Farmer Match Request Offer
+      document.querySelectorAll('[data-request-offer]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const farmer = btn.dataset.requestOffer;
+          btn.textContent = 'Requested ✓';
+          btn.disabled = true;
+          btn.classList.add('bg-light-secondary-container');
+          showToast(`Offer request sent to ${farmer}`);
+        });
+      });
+
+      // OTP Delivery Confirmation
+      const confirmBtn = document.getElementById('confirm-delivery-btn');
+      const otpInput = document.getElementById('otp-input');
+      if (confirmBtn && otpInput) {
+        confirmBtn.addEventListener('click', () => {
+          const otp = otpInput.value.trim();
+          if (!/^\d{4}$/.test(otp)) {
+            showToast('Please enter a valid 4-digit OTP');
+            return;
+          }
+          const step = document.getElementById('step-delivered');
+          const icon = document.getElementById('step-delivered-icon');
+          const title = document.getElementById('step-delivered-title');
+          const note = document.getElementById('step-delivered-note');
+          step.className = 'flex items-center gap-2 p-2.5 rounded-md bg-light-secondary-container/60';
+          icon.textContent = 'check_circle';
+          icon.className = 'material-symbols-outlined text-light-primary text-[20px]';
+          title.className = 'text-label-md text-light-on-surface font-semibold';
+          note.textContent = 'OTP Verified';
+          dEscrow.textContent = 'Escrow Payment: Released (₹1,95,000)';
+          confirmBtn.textContent = 'Delivered ✓';
+          confirmBtn.disabled = true;
+          showToast('Delivery confirmed! Escrow payment released.');
+        });
+      }
+
+      // Language Toggle
+      const langToggle = document.getElementById('lang-toggle');
+      const langLabel = document.getElementById('lang-label');
+      let isHindi = false;
+      if (langToggle) {
+        langToggle.addEventListener('click', () => {
+          isHindi = !isHindi;
+          langLabel.textContent = isHindi ? 'English' : 'हिन्दी';
+          showToast(isHindi ? 'भाषा हिन्दी में बदली गई' : 'Language switched to English');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

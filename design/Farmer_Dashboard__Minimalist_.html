@@ -1,0 +1,634 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard (Minimalist) — FarmConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ef23fe60d02e083c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#1B5E36',
+        'fresh-green': '#4CAF50',
+        'soft-off-white': '#F8FAF6',
+        'warm-yellow': '#F4C95D',
+        'dark-charcoal': '#202820',
+        'pure-white': '#FFFFFF',
+        'success': '#1B5E36',
+        'warning': '#957203',
+        'light-primary': '#1B5E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C3FFCF',
+        'light-on-primary-container': '#00391B',
+        'light-secondary': '#006E1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAF3E8',
+        'light-on-secondary-container': '#09522B',
+        'light-tertiary': '#775A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F4C95D',
+        'light-on-tertiary-container': '#202820',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF6',
+        'light-on-background': '#202820',
+        'light-surface': '#F8FAF6',
+        'light-surface-dim': '#D8DBD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F0',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E1E3DF',
+        'light-on-surface': '#202820',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#707970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1ED',
+        'light-inverse-primary': '#92D6A3',
+        'dark-primary': '#92D6A3',
+        'dark-on-primary': '#00391B',
+        'dark-primary-container': '#1B5E36',
+        'dark-on-primary-container': '#C3FFCF',
+        'dark-secondary': '#78DC77',
+        'dark-on-secondary': '#00390A',
+        'dark-secondary-container': '#09522B',
+        'dark-on-secondary-container': '#C8FFC0',
+        'dark-tertiary': '#F4C95D',
+        'dark-on-tertiary': '#202820',
+        'dark-tertiary-container': '#5A4400',
+        'dark-on-tertiary-container': '#FFDF97',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E1E3DF',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1A',
+        'dark-surface-container': '#1D201E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E1E3DF',
+        'dark-surface-variant': '#404941',
+        'dark-on-surface-variant': '#C0C9BE',
+        'dark-outline': '#8A9389',
+        'dark-outline-variant': '#404941',
+        'dark-inverse-surface': '#E1E3DF',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#296A41',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen pb-24 lg:pb-12">
+
+  <!-- Consistent FarmConnect Top Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="../landing-home/LandingHome.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+        </span>
+        <div>
+          <span class="font-headline text-title-lg text-light-on-surface block leading-tight">FarmConnect</span>
+          <span class="text-label-sm text-light-primary">Farmer Dashboard</span>
+        </div>
+      </a>
+
+      <nav aria-label="Farmer navigation" class="hidden md:flex items-center gap-6 text-label-lg">
+        <a href="#dashboard" class="text-light-primary font-semibold">Dashboard</a>
+        <a href="../create-listing-demand/CreateListingAndDemand.html" class="text-light-on-surface-variant hover:text-light-primary">Create Listing</a>
+        <a href="../profile-account/ProfileAndAccount.html" class="text-light-on-surface-variant hover:text-light-primary">Profile</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="lang-toggle" type="button" aria-label="Switch language between English and Hindi" class="min-h-[48px] px-3.5 rounded-md border border-light-outline-variant hover:bg-light-surface-container-low text-label-md font-semibold text-light-on-surface inline-flex items-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+          <span id="lang-label">हिन्दी</span>
+        </button>
+
+        <button id="open-add-modal-top" type="button" class="hidden sm:inline-flex min-h-[48px] px-5 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-lg font-semibold items-center gap-2 cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+          <span id="add-cta-top">Add Crop</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Minimalist Workspace -->
+  <main id="dashboard" class="max-w-6xl mx-auto px-4 md:px-6 pt-6 flex flex-col gap-6">
+
+    <!-- Farmer Greeting Strip -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKajxZGb0za0kLi-D_b7Mb2hThxpY5oTnCuQcAJlizg1S9sA2v_eHSUGv2brPWmiSfYbuZcmg9FaKn3QIoHqVQdFPDTT5xy0pV-Bu4UarcbYKFkcErzr1jsY_Iq8uNG9o_F1stPTKarTrJtpmpFqXQJgTKI7BLCnkB7wG2vPnn2yBLXhY0dHT_pf9IqGNEBh29WZYDEw-IYpT0exnWPsEvuG8-xbsDmGOU9iRAg3zpE2bv49L-uV-HgJjGLk7C" alt="Farmer Ramesh Patel" class="w-16 h-16 rounded-full object-cover border-2 border-light-primary shrink-0" data-stitch-original-src="d1321798dbbd186e===../../images/farmer_ramesh_avatar.jpg">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 id="greeting-text" class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">
+              Namaste, Ramesh Patel
+            </h1>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-semibold">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span>KYC Verified</span>
+            </span>
+          </div>
+          <p class="text-body-md text-light-on-surface-variant mt-0.5">
+            Sanwer Village, Indore • Direct Mandi Trading
+          </p>
+        </div>
+      </div>
+
+      <a href="../profile-account/ProfileAndAccount.html" class="min-h-[48px] px-4 rounded-md border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low text-label-md font-semibold inline-flex items-center justify-center gap-2 self-start sm:self-auto shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+        <span>My Account</span>
+      </a>
+    </section>
+
+    <!-- 3 Essential Daily Numbers -->
+    <section aria-label="Farm summary" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex items-center justify-between gap-4">
+        <div>
+          <p id="kpi-earnings-label" class="text-label-md text-light-on-surface-variant">Total Earnings</p>
+          <p class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface tabular-nums mt-1">₹1,48,500</p>
+        </div>
+        <span class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">currency_rupee</span>
+        </span>
+      </div>
+
+      <a href="#my-crops" class="bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary rounded-xl p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex items-center justify-between gap-4 transition-colors">
+        <div>
+          <p id="kpi-crops-label" class="text-label-md text-light-on-surface-variant">My Live Crops</p>
+          <p id="kpi-crops-count" class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface tabular-nums mt-1">3 Crops</p>
+        </div>
+        <span class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">inventory_2</span>
+        </span>
+      </a>
+
+      <a href="#buyer-offers" class="bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary rounded-xl p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex items-center justify-between gap-4 transition-colors">
+        <div>
+          <p id="kpi-orders-label" class="text-label-md text-light-on-surface-variant">Buyer Requests</p>
+          <p id="kpi-orders-count" class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface tabular-nums mt-1">2 Waiting</p>
+        </div>
+        <span class="w-12 h-12 rounded-lg bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">storefront</span>
+        </span>
+      </a>
+    </section>
+
+    <!-- Two Core Daily Task Columns -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: My Crops for Sale -->
+      <section id="my-crops" class="lg:col-span-7 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-3">
+          <h2 id="section-crops-title" class="font-headline text-title-lg md:text-headline-md text-light-on-surface">
+            My Crops for Sale
+          </h2>
+          <button id="open-add-modal-inline" type="button" class="min-h-[48px] px-4 rounded-md bg-light-secondary-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary text-label-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span id="add-cta-inline">Add New</span>
+          </button>
+        </div>
+
+        <div id="crop-list" class="flex flex-col gap-3.5">
+          <!-- Crop 1 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-4 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0CbcHZ3mZIJNLsgD7awo6SwUfpoaT9RRE35Y-jvk8OmVml4tF9Oo6oPG2SUrymOnrNtTAUioRPhqXWeazPcPR91hasjscXPzvDxWuyBs-4HzBVc75fHwv59T0oZ_fVz3wX9mShBLissi9y1I7qNubbaPmoj93P5LLAfjLA9-W-42NI3Cmm8Qej1RfrqH1_yFIDRkmiz34NLh-pc3Svm5eKGF-oA7LyQ4l57gijfwHkDb_Ig" alt="Desi Potato (Jyoti)" class="w-16 h-16 rounded-lg object-cover shrink-0" data-stitch-original-src="d7ede8ef1aea0264===../../images/crop_potato.jpg">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Desi Potato (Jyoti)</h3>
+                <p class="text-body-md text-light-on-surface-variant mt-0.5">45 Quintals • Grade A</p>
+                <p class="font-headline text-title-md text-light-primary tabular-nums mt-1" data-price-display>₹2,150 / qtl</p>
+              </div>
+            </div>
+            <button type="button" data-edit-crop="Desi Potato (Jyoti)" data-edit-price="2150" class="min-h-[48px] px-5 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-lg font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              <span>Change Price</span>
+            </button>
+          </article>
+
+          <!-- Crop 2 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-4 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLNNh2oLnuF-ncHjeNx7H9s62_Sg9VhDfkCIdP2CHaXYRlaGt2ZPn72kxiJBWoSilL9DvK_kEx4xFMHFwTuguE7EkyrTDruqzZ6SzOWLQFTbyUDz8UNvpDikNiYD7s4pNZ2UnWDrFwXHD6w9S2HVUtarmvONHUAouImxJSnFfRdeDBUB8YRyXqRmy-GO2AHNgqrCFtgDBBYy396lghBBfEgPkU3E7H8NbYhgscY_jAgqlPzg" alt="Sharbati Wheat" class="w-16 h-16 rounded-lg object-cover shrink-0" data-stitch-original-src="76be40ac8c06dbf1===../../images/crop_wheat.jpg">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Sharbati Wheat</h3>
+                <p class="text-body-md text-light-on-surface-variant mt-0.5">90 Quintals • Grade A+</p>
+                <p class="font-headline text-title-md text-light-primary tabular-nums mt-1" data-price-display>₹2,950 / qtl</p>
+              </div>
+            </div>
+            <button type="button" data-edit-crop="Sharbati Wheat" data-edit-price="2950" class="min-h-[48px] px-5 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-lg font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              <span>Change Price</span>
+            </button>
+          </article>
+
+          <!-- Crop 3 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-4 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBy7HvxMhuYfY0HrV2ROfKguREepNgHDtFO-pT0rTFSrJ-LbxkFN32A_dDEcasbkV4tjX7Dnvywg1PU-OdAMzw0yR1AhWrvZIvq7kJ5Uqq_ipgjgsowOOf4Yqtq0mgefnrDL5x0JVIqwjXWldzoBj6KQHLAc3giTolhfCF_iBh844hVp5eA1hODiXstk42UzUPQBUz61e9FXdoXwNmcydGquK1F_EhMVrXVTihMsgTOFnLjaw" alt="Red Nashik Onion" class="w-16 h-16 rounded-lg object-cover shrink-0" data-stitch-original-src="be25cd9fda08cdab===../../images/crop_onion.jpg">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Red Nashik Onion</h3>
+                <p class="text-body-md text-light-on-surface-variant mt-0.5">30 Quintals • Grade A</p>
+                <p class="font-headline text-title-md text-light-primary tabular-nums mt-1" data-price-display>₹2,550 / qtl</p>
+              </div>
+            </div>
+            <button type="button" data-edit-crop="Red Nashik Onion" data-edit-price="2550" class="min-h-[48px] px-5 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-lg font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              <span>Change Price</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Right: Today's Buyer Requests -->
+      <section id="buyer-offers" class="lg:col-span-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-3">
+          <h2 id="section-offers-title" class="font-headline text-title-lg md:text-headline-md text-light-on-surface">
+            Buyer Requests
+          </h2>
+          <span class="px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm font-semibold">
+            Direct Offers
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <!-- Request 1 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm font-semibold mb-2">
+                  Pickup in 2 Days
+                </span>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Desi Potato (Jyoti)</h3>
+                <p class="text-body-md text-light-on-surface-variant mt-0.5">120 Quintals • FreshMart, Pune</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-headline text-headline-md text-light-primary tabular-nums">₹2,220</span>
+                <p class="text-label-sm text-light-on-surface-variant">per quintal</p>
+              </div>
+            </header>
+
+            <footer class="grid grid-cols-2 gap-3">
+              <button type="button" data-offer-action="accept" data-offer-crop="Desi Potato (Jyoti)" class="min-h-[52px] px-4 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-lg font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                <span>Send Offer</span>
+              </button>
+              <button type="button" data-offer-action="skip" class="min-h-[52px] px-4 rounded-md border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low text-label-lg font-semibold inline-flex items-center justify-center cursor-pointer transition-colors">
+                Skip
+              </button>
+            </footer>
+          </article>
+
+          <!-- Request 2 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-semibold mb-2">
+                  Pickup in 5 Days
+                </span>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Sharbati Wheat</h3>
+                <p class="text-body-md text-light-on-surface-variant mt-0.5">200 Quintals • Annapurna, Bhopal</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-headline text-headline-md text-light-primary tabular-nums">₹3,000</span>
+                <p class="text-label-sm text-light-on-surface-variant">per quintal</p>
+              </div>
+            </header>
+
+            <footer class="grid grid-cols-2 gap-3">
+              <button type="button" data-offer-action="accept" data-offer-crop="Sharbati Wheat" class="min-h-[52px] px-4 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-lg font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                <span>Send Offer</span>
+              </button>
+              <button type="button" data-offer-action="skip" class="min-h-[52px] px-4 rounded-md border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low text-label-lg font-semibold inline-flex items-center justify-center cursor-pointer transition-colors">
+                Skip
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Simple Mobile Bottom Navigation (4 Large Touch Targets) -->
+  <nav aria-label="Mobile farmer navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-2 py-1.5 shadow-[0_-4px_16px_rgba(32,40,32,0.06)]">
+    <div class="grid grid-cols-4 gap-1">
+      <a href="#dashboard" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 rounded-md bg-light-secondary-container/70 text-light-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+        <span class="text-label-sm">Home</span>
+      </a>
+      <a href="../create-listing-demand/CreateListingAndDemand.html" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 rounded-md text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">post_add</span>
+        <span class="text-label-sm">Create</span>
+      </a>
+      <a href="../profile-account/ProfileAndAccount.html" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 rounded-md text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+        <span class="text-label-sm">Profile</span>
+      </a>
+      <button id="open-add-modal-mobile" type="button" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 rounded-md bg-light-primary text-light-on-primary cursor-pointer">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_circle</span>
+        <span class="text-label-sm">Add Crop</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Functional Add Crop Modal (8 Approved Crops Only) -->
+  <div id="add-crop-modal" class="hidden fixed inset-0 z-50 bg-dark-charcoal/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl w-full max-w-md p-6 shadow-xl flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="add-modal-title" class="font-headline text-headline-md text-light-on-surface">Add New Crop</h2>
+        <button id="close-add-modal" type="button" aria-label="Close modal" class="w-11 h-11 rounded-md border border-light-outline-variant flex items-center justify-center text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="add-crop-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="text-label-lg text-light-on-surface">Choose Crop</span>
+          <select id="new-crop-name" class="min-h-[52px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 text-body-lg text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            <option value="Desi Potato (Jyoti)">Desi Potato (Jyoti)</option>
+            <option value="Red Nashik Onion">Red Nashik Onion</option>
+            <option value="Sharbati Wheat">Sharbati Wheat</option>
+            <option value="Basmati Rice (1121)">Basmati Rice (1121)</option>
+            <option value="Hybrid Red Tomato">Hybrid Red Tomato</option>
+            <option value="Yellow Mustard (Sarson)">Yellow Mustard (Sarson)</option>
+            <option value="Maize (Corn)">Maize (Corn)</option>
+            <option value="Soybean">Soybean</option>
+          </select>
+        </label>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-lg text-light-on-surface">Quantity (qtl)</span>
+            <input id="new-crop-qty" type="number" min="1" value="25" required class="min-h-[52px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 text-body-lg font-mono text-light-on-surface focus:border-light-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-lg text-light-on-surface">Price (₹ / qtl)</span>
+            <input id="new-crop-price" type="number" min="100" value="2400" required class="min-h-[52px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 text-body-lg font-mono text-light-on-surface focus:border-light-primary">
+          </label>
+        </div>
+
+        <button type="submit" class="min-h-[52px] w-full rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-lg font-semibold cursor-pointer">
+          Publish Crop Listing
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Functional Change Price Modal -->
+  <div id="edit-price-modal" class="hidden fixed inset-0 z-50 bg-dark-charcoal/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl w-full max-w-sm p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="edit-modal-title" class="font-headline text-title-lg text-light-on-surface">Update Price</h2>
+        <button id="close-edit-modal" type="button" aria-label="Close modal" class="w-11 h-11 rounded-md border border-light-outline-variant flex items-center justify-center text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="edit-crop-label" class="text-body-lg text-light-on-surface-variant font-semibold"></p>
+      <div class="flex items-center gap-2">
+        <button id="price-minus" type="button" class="min-h-[52px] w-16 rounded-md border border-light-outline-variant text-title-lg text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">-50</button>
+        <input id="edit-price-input" type="number" min="100" class="min-h-[52px] flex-1 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-center text-title-lg font-mono text-light-on-surface">
+        <button id="price-plus" type="button" class="min-h-[52px] w-16 rounded-md border border-light-outline-variant text-title-lg text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">+50</button>
+      </div>
+      <button id="save-price-btn" type="button" class="min-h-[52px] w-full rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-lg font-semibold cursor-pointer">
+        Save Price
+      </button>
+    </div>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="toast" class="hidden fixed bottom-20 lg:bottom-6 right-4 md:right-6 z-50 bg-forest-green text-light-on-primary px-5 py-3 rounded-lg shadow-lg text-label-md font-semibold"></div>
+
+  <script data-stitch-original-script="d7ede8ef1aea0264===../../images/crop_potato.jpg|||be25cd9fda08cdab===../../images/crop_onion.jpg|||76be40ac8c06dbf1===../../images/crop_wheat.jpg|||02503d6c3c51dabd===../../images/crop_rice.jpg|||7ef33776cd4a3b18===../../images/crop_tomato.jpg|||848bdc64622babda===../../images/crop_mustard.jpg|||c16de4d6f174a88b===../../images/crop_maize.jpg|||e31452268766102a===../../images/crop_soybean.jpg|||d7ede8ef1aea0264===../../images/crop_potato.jpg">
+    (function () {
+      var cropImages = {
+        'Desi Potato (Jyoti)': 'https://lh3.googleusercontent.com/aida/ALJJyrD0CbcHZ3mZIJNLsgD7awo6SwUfpoaT9RRE35Y-jvk8OmVml4tF9Oo6oPG2SUrymOnrNtTAUioRPhqXWeazPcPR91hasjscXPzvDxWuyBs-4HzBVc75fHwv59T0oZ_fVz3wX9mShBLissi9y1I7qNubbaPmoj93P5LLAfjLA9-W-42NI3Cmm8Qej1RfrqH1_yFIDRkmiz34NLh-pc3Svm5eKGF-oA7LyQ4l57gijfwHkDb_Ig',
+        'Red Nashik Onion': 'https://lh3.googleusercontent.com/aida/ALJJyrBy7HvxMhuYfY0HrV2ROfKguREepNgHDtFO-pT0rTFSrJ-LbxkFN32A_dDEcasbkV4tjX7Dnvywg1PU-OdAMzw0yR1AhWrvZIvq7kJ5Uqq_ipgjgsowOOf4Yqtq0mgefnrDL5x0JVIqwjXWldzoBj6KQHLAc3giTolhfCF_iBh844hVp5eA1hODiXstk42UzUPQBUz61e9FXdoXwNmcydGquK1F_EhMVrXVTihMsgTOFnLjaw',
+        'Sharbati Wheat': 'https://lh3.googleusercontent.com/aida/ALJJyrDLNNh2oLnuF-ncHjeNx7H9s62_Sg9VhDfkCIdP2CHaXYRlaGt2ZPn72kxiJBWoSilL9DvK_kEx4xFMHFwTuguE7EkyrTDruqzZ6SzOWLQFTbyUDz8UNvpDikNiYD7s4pNZ2UnWDrFwXHD6w9S2HVUtarmvONHUAouImxJSnFfRdeDBUB8YRyXqRmy-GO2AHNgqrCFtgDBBYy396lghBBfEgPkU3E7H8NbYhgscY_jAgqlPzg',
+        'Basmati Rice (1121)': 'https://lh3.googleusercontent.com/aida/ALJJyrBGRPlU4BJUuLEGLg0i3Q-5JH1VG89P7bt-M5Vesz9ZJfMG8rw6Jx8AvLQYEiZu3CFgyto0c08VNMsFAkQs_tn0DjIbXCWAgvN19b4m0xW19U6Im77RLntcCwh2DYmHsBKVZ78bM6mnTSEFSjAZdNLQw6ojSugtZKTu1Yfi-dKCiX8njRGxrpOCYITO_BqPsoId1scfLtYCe17yr2JjBSWjISlSm6AIpDRdKoYKUhNRiIBE',
+        'Hybrid Red Tomato': 'https://lh3.googleusercontent.com/aida/ALJJyrBuzFND7vi8GQ9wJG7t7wN0SVTwOsRpqmsQWPyTFu18YQQi5Xsv8DuV2X75zAEENa5TEzE4JdgYr4X_e3ik0Rmk86tXcuBLSaQKch85faSz6lW4uSSzn8UmJN_inFyBa_GOoVOcnD1kybSRpNV58xgQw0zU4kq2tbUQQ3DLXszFg5Atb10GTaYlAw4C58IBoOE6akCCUwhBdHdak9abtoEjFbxr7Tvk6mxeedy8CEkNj4iH5WM',
+        'Yellow Mustard (Sarson)': 'https://lh3.googleusercontent.com/aida/ALJJyrB4F6hVqXWBvorX1v8ivCdR0CRiQu9EjR2Pk37Mv_w006VTnx8T4sheVPfEmSiPQTeBip8pIblGMTIBHGK_uEUe4rCZ68kqO4xUBjsHj0F_qyexc6DDu5ZTGZ9hSgPvJ09VKGQ6PSV8sguD0BpOeZ1heBC0IJZ_XAMD8Fhek9tEWMGacLM_5oWO69oOQH-P6E0cscnJtt7uDCty_LCLeCBeLvBjWB4PgyuXDHbyfuN9bWrQhWg',
+        'Maize (Corn)': 'https://lh3.googleusercontent.com/aida/ALJJyrCCQnZNAK7y892iS150Yb_AGs8VqQHcF_30DzMujxSAv8_Al6wlzNR2xng9YkCSD_omnBw7xmKGh0C_7v3SmdFTckjWHCG0qeG88UXrOBgeyX5LnHsEEPd620WeKnte5VCViBm1d5ie2tShaLvAraIufKzJHrh7TsDrZP02TT7QYii_sGsOIqoObj67HYfPDzv1h4vTLwPJT3xWNq7vN_awCKgCisaWWXfcOTd-pEfmkCOf',
+        'Soybean': 'https://lh3.googleusercontent.com/aida/ALJJyrBsAoGMWqbaIKGYFD7sI_r-XQQ4cI6qifVfVvckzt_2o9jbQs8YXKPpCQE-B_wyUJDA6_q-4gFYBIrtLOJzBy0NdbPuMKwnxJcWwLPl_dzM6RKFdcmU_q-r2fpKVrV-35gBX-BNJaCmaB5ioYChPXZicdoHWr0h8YOHZjSqyLaYgY6e7AO1T7pyWGOp4ol_ctvS47BJVeoLeuGxtoSK-n-Ifh5uNC-yOQvs8_mur44-I5Mn8s0'
+      };
+
+      var toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 2800);
+      }
+
+      // Language Switcher (English <-> Hindi)
+      var isHindi = false;
+      var langToggle = document.getElementById('lang-toggle');
+      langToggle.addEventListener('click', function () {
+        isHindi = !isHindi;
+        document.getElementById('lang-label').textContent = isHindi ? 'English' : 'हिन्दी';
+        document.getElementById('greeting-text').textContent = isHindi ? 'नमस्ते, रमेश पटेल' : 'Namaste, Ramesh Patel';
+        document.getElementById('add-cta-top').textContent = isHindi ? 'फसल जोड़ें' : 'Add Crop';
+        document.getElementById('add-cta-inline').textContent = isHindi ? 'नई फसल' : 'Add New';
+        document.getElementById('kpi-earnings-label').textContent = isHindi ? 'कुल कमाई' : 'Total Earnings';
+        document.getElementById('kpi-crops-label').textContent = isHindi ? 'मेरी फसलें' : 'My Live Crops';
+        document.getElementById('kpi-orders-label').textContent = isHindi ? 'खरीदार के ऑर्डर' : 'Buyer Requests';
+        document.getElementById('section-crops-title').textContent = isHindi ? 'बिक्री के लिए मेरी फसलें' : 'My Crops for Sale';
+        document.getElementById('section-offers-title').textContent = isHindi ? 'खरीदार के ऑर्डर' : 'Buyer Requests';
+        showToast(isHindi ? 'भाषा हिन्दी में बदली गई' : 'Language switched to English');
+      });
+
+      // Add Crop Modal
+      var addModal = document.getElementById('add-crop-modal');
+      var openAddBtns = [
+        document.getElementById('open-add-modal-top'),
+        document.getElementById('open-add-modal-inline'),
+        document.getElementById('open-add-modal-mobile')
+      ];
+      openAddBtns.forEach(function (btn) {
+        if (btn) btn.addEventListener('click', function () { addModal.classList.remove('hidden'); });
+      });
+      document.getElementById('close-add-modal').addEventListener('click', function () {
+        addModal.classList.add('hidden');
+      });
+
+      var cropList = document.getElementById('crop-list');
+      document.getElementById('add-crop-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('new-crop-name').value;
+        var qty = document.getElementById('new-crop-qty').value;
+        var price = Number(document.getElementById('new-crop-price').value).toLocaleString('en-IN');
+        var rawPrice = Number(document.getElementById('new-crop-price').value);
+        var img = cropImages[name] || 'https://lh3.googleusercontent.com/aida/ALJJyrD0CbcHZ3mZIJNLsgD7awo6SwUfpoaT9RRE35Y-jvk8OmVml4tF9Oo6oPG2SUrymOnrNtTAUioRPhqXWeazPcPR91hasjscXPzvDxWuyBs-4HzBVc75fHwv59T0oZ_fVz3wX9mShBLissi9y1I7qNubbaPmoj93P5LLAfjLA9-W-42NI3Cmm8Qej1RfrqH1_yFIDRkmiz34NLh-pc3Svm5eKGF-oA7LyQ4l57gijfwHkDb_Ig';
+
+        var card = document.createElement('article');
+        card.className = 'bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-4 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+        card.innerHTML =
+          '<div class="flex items-center gap-4">' +
+            '<img src="' + img + '" alt="' + name + '" class="w-16 h-16 rounded-lg object-cover shrink-0">' +
+            '<div>' +
+              '<h3 class="font-headline text-title-lg text-light-on-surface">' + name + '</h3>' +
+              '<p class="text-body-md text-light-on-surface-variant mt-0.5">' + qty + ' Quintals • Grade A</p>' +
+              '<p class="font-headline text-title-md text-light-primary tabular-nums mt-1" data-price-display>₹' + price + ' / qtl</p>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" data-edit-crop="' + name + '" data-edit-price="' + rawPrice + '" class="min-h-[48px] px-5 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-lg font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 transition-colors">' +
+            '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>' +
+            '<span>Change Price</span>' +
+          '</button>';
+
+        cropList.prepend(card);
+        document.getElementById('kpi-crops-count').textContent = cropList.children.length + ' Crops';
+        addModal.classList.add('hidden');
+        showToast(name + ' listed for sale!');
+      });
+
+      // Change Price Modal
+      var editModal = document.getElementById('edit-price-modal');
+      var editPriceInput = document.getElementById('edit-price-input');
+      var activePriceEl = null;
+      var activeEditBtn = null;
+
+      cropList.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-edit-crop]');
+        if (!btn) return;
+        activeEditBtn = btn;
+        activePriceEl = btn.closest('article').querySelector('[data-price-display]');
+        document.getElementById('edit-crop-label').textContent = btn.getAttribute('data-edit-crop');
+        editPriceInput.value = btn.getAttribute('data-edit-price');
+        editModal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-edit-modal').addEventListener('click', function () {
+        editModal.classList.add('hidden');
+      });
+      document.getElementById('price-minus').addEventListener('click', function () {
+        editPriceInput.value = Math.max(100, Number(editPriceInput.value) - 50);
+      });
+      document.getElementById('price-plus').addEventListener('click', function () {
+        editPriceInput.value = Number(editPriceInput.value) + 50;
+      });
+      document.getElementById('save-price-btn').addEventListener('click', function () {
+        var val = Math.max(100, Number(editPriceInput.value));
+        if (activePriceEl && activeEditBtn) {
+          activePriceEl.textContent = '₹' + val.toLocaleString('en-IN') + ' / qtl';
+          activeEditBtn.setAttribute('data-edit-price', val);
+        }
+        editModal.classList.add('hidden');
+        showToast('Price updated to ₹' + val.toLocaleString('en-IN') + ' / qtl');
+      });
+
+      // Buyer Request Actions (Send Offer / Skip)
+      var offersContainer = document.getElementById('buyer-offers');
+      offersContainer.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-offer-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-offer-action');
+        var card = btn.closest('article');
+        if (action === 'accept') {
+          var crop = btn.getAttribute('data-offer-crop');
+          card.querySelector('footer').innerHTML =
+            '<div class="col-span-2 min-h-[52px] rounded-md bg-light-secondary-container text-light-on-secondary-container text-label-lg font-semibold flex items-center justify-center gap-2">' +
+              '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>' +
+              '<span>Offer Sent</span>' +
+            '</div>';
+          showToast('Offer sent for ' + crop);
+        } else {
+          card.classList.add('opacity-50');
+          card.querySelector('footer').innerHTML =
+            '<div class="col-span-2 min-h-[48px] rounded-md bg-light-surface-container-low text-light-on-surface-variant text-label-md flex items-center justify-center">Skipped</div>';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

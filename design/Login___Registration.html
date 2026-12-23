@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Registration — FarmConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ef23fe60d02e083c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#1B5E36',
+        'fresh-green': '#4CAF50',
+        'soft-off-white': '#F8FAF6',
+        'warm-yellow': '#F4C95D',
+        'dark-charcoal': '#202820',
+        'pure-white': '#FFFFFF',
+        'success': '#1B5E36',
+        'warning': '#957203',
+        'light-primary': '#1B5E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C3FFCF',
+        'light-on-primary-container': '#00391B',
+        'light-secondary': '#006E1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAF3E8',
+        'light-on-secondary-container': '#09522B',
+        'light-tertiary': '#775A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F4C95D',
+        'light-on-tertiary-container': '#202820',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF6',
+        'light-on-background': '#202820',
+        'light-surface': '#F8FAF6',
+        'light-surface-dim': '#D8DBD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F0',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E1E3DF',
+        'light-on-surface': '#202820',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#707970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1ED',
+        'light-inverse-primary': '#92D6A3',
+        'dark-primary': '#92D6A3',
+        'dark-on-primary': '#00391B',
+        'dark-primary-container': '#1B5E36',
+        'dark-on-primary-container': '#C3FFCF',
+        'dark-secondary': '#78DC77',
+        'dark-on-secondary': '#00390A',
+        'dark-secondary-container': '#09522B',
+        'dark-on-secondary-container': '#C8FFC0',
+        'dark-tertiary': '#F4C95D',
+        'dark-on-tertiary': '#202820',
+        'dark-tertiary-container': '#5A4400',
+        'dark-on-tertiary-container': '#FFDF97',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E1E3DF',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1A',
+        'dark-surface-container': '#1D201E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E1E3DF',
+        'dark-surface-variant': '#404941',
+        'dark-on-surface-variant': '#C0C9BE',
+        'dark-outline': '#8A9389',
+        'dark-outline-variant': '#404941',
+        'dark-inverse-surface': '#E1E3DF',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#296A41',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Auth Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+      <div class="max-w-5xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="../landing-home/LandingHome.html" class="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+          </span>
+          <div>
+            <span class="font-headline text-title-lg text-light-on-surface block leading-tight">FarmConnect</span>
+            <span class="text-label-sm text-light-primary">Direct Mandi Access</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <button id="lang-toggle" type="button" class="min-h-[48px] px-3.5 rounded-md border border-light-outline-variant hover:bg-light-surface-container-low text-label-md font-semibold text-light-on-surface inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+            <span id="lang-label">हिन्दी</span>
+          </button>
+          <a href="../landing-home/LandingHome.html" class="min-h-[48px] px-3.5 rounded-md border border-light-outline-variant hover:bg-light-surface-container-low text-label-md font-semibold text-light-on-surface inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span class="hidden sm:inline">Back to Home</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Centered Auth Card -->
+    <main class="flex-1 flex items-center justify-center px-4 py-8 md:py-12 pb-20">
+      <div class="w-full max-w-3xl bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-5 sm:p-8 shadow-[0_4px_16px_rgba(32,40,32,0.05)] flex flex-col gap-6">
+
+        <!-- Title & Mode Switcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 id="auth-heading" class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">
+              Welcome to FarmConnect
+            </h1>
+            <p class="text-body-md text-light-on-surface-variant mt-1">
+              Choose your account role to sign in or register with mobile OTP.
+            </p>
+          </div>
+
+          <!-- Sign In / Register Tabs -->
+          <div role="tablist" aria-label="Authentication mode" class="inline-flex p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 gap-1 self-start shrink-0">
+            <button role="tab" id="tab-signin" aria-selected="true" class="min-h-[48px] px-4 rounded-sm bg-light-primary text-light-on-primary text-label-md font-semibold cursor-pointer">
+              Sign In
+            </button>
+            <button role="tab" id="tab-register" aria-selected="false" class="min-h-[48px] px-4 rounded-sm text-light-on-surface-variant text-label-md font-semibold cursor-pointer">
+              Register
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 1: Distinct Role Selection (Farmer/Seller vs Buyer vs Administrator) -->
+        <div>
+          <span class="text-label-md text-light-on-surface font-semibold block mb-2.5">1. Select Your Role</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+
+            <!-- Farmer / Seller Path -->
+            <button id="role-farmer" type="button" aria-pressed="true" class="text-left p-4 rounded-lg border-2 border-light-primary bg-light-secondary-container/50 flex flex-col gap-2.5 transition-all cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">agriculture</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary text-label-sm font-semibold">
+                  Farmer Portal
+                </span>
+              </div>
+              <div>
+                <h2 class="font-headline text-title-md text-light-on-surface">Farmer / Seller</h2>
+                <p class="text-body-md text-light-on-surface-variant mt-0.5">
+                  Dashboard, Create Listing &amp; Profile access.
+                </p>
+              </div>
+            </button>
+
+            <!-- Buyer Path -->
+            <button id="role-buyer" type="button" aria-pressed="false" class="text-left p-4 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex flex-col gap-2.5 transition-all cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-10 h-10 rounded-md bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-label-sm font-semibold">
+                  Buyer Portal
+                </span>
+              </div>
+              <div>
+                <h2 class="font-headline text-title-md text-light-on-surface">Buyer</h2>
+                <p class="text-body-md text-light-on-surface-variant mt-0.5">
+                  Direct access to the Buyer Marketplace.
+                </p>
+              </div>
+            </button>
+
+            <!-- Administrator Path -->
+            <button id="role-admin" type="button" aria-pressed="false" class="text-left p-4 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex flex-col gap-2.5 transition-all cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-10 h-10 rounded-md bg-light-surface-container-high text-light-on-surface flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">admin_panel_settings</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-label-sm font-semibold">
+                  Admin Portal
+                </span>
+              </div>
+              <div>
+                <h2 class="font-headline text-title-md text-light-on-surface">Administrator</h2>
+                <p class="text-body-md text-light-on-surface-variant mt-0.5">
+                  Orders, Matching &amp; Delivery operations.
+                </p>
+              </div>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Contextual Role Experience Banner -->
+        <div id="role-note-box" class="px-4 py-3 rounded-md bg-light-secondary-container/60 border border-light-primary/20 flex items-start gap-2.5">
+          <span id="role-note-icon" class="material-symbols-outlined text-light-primary text-[20px] mt-0.5 shrink-0" aria-hidden="true">dashboard_customize</span>
+          <div>
+            <p id="role-note-title" class="text-label-md text-light-on-secondary-container font-semibold">
+              Specialized Farmer Experience
+            </p>
+            <p id="role-note-desc" class="text-label-sm text-light-on-secondary-container/90">
+              You will land on the simplified Farmer Dashboard with large action buttons for daily tasks.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2: Mobile OTP Form -->
+        <form id="auth-form" class="flex flex-col gap-4" novalidate>
+
+          <!-- Registration-Only Fields -->
+          <div id="register-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="text-label-md text-light-on-surface">Full Name</span>
+              <input id="input-fullname" type="text" placeholder="e.g. Ramesh Patel" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 text-body-lg text-light-on-surface focus:border-light-primary">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span id="label-org-loc" class="text-label-md text-light-on-surface">Village / District</span>
+              <input id="input-org-loc" type="text" placeholder="e.g. Sanwer, Indore" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 text-body-lg text-light-on-surface focus:border-light-primary">
+            </label>
+          </div>
+
+          <!-- Mobile Number + Send OTP -->
+          <div class="flex flex-col gap-1.5">
+            <label for="input-mobile" class="text-label-md text-light-on-surface">Mobile Number (10 digits)</label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="flex flex-1 items-center rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-light-primary overflow-hidden">
+                <span class="px-3.5 font-mono text-body-lg text-light-on-surface-variant border-r border-light-outline-variant/60 bg-light-surface-container-low min-h-[48px] flex items-center">+91</span>
+                <input id="input-mobile" type="tel" inputmode="numeric" maxlength="10" value="9826044120" placeholder="98260 44120" class="min-h-[48px] flex-1 border-0 bg-transparent px-3.5 font-mono text-body-lg text-light-on-surface focus:ring-0">
+              </div>
+              <button id="send-otp-btn" type="button" class="min-h-[48px] px-5 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold shrink-0 cursor-pointer">
+                Send OTP
+              </button>
+            </div>
+          </div>
+
+          <!-- 4-Digit OTP Input -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="input-otp" class="text-label-md text-light-on-surface">4-Digit Verification OTP</label>
+              <span id="otp-hint" class="text-label-sm text-light-primary">Demo OTP: 4829</span>
+            </div>
+            <input id="input-otp" type="text" inputmode="numeric" maxlength="4" value="4829" placeholder="Enter 4-digit OTP" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 font-mono text-title-lg tracking-widest text-light-on-surface focus:border-light-primary">
+          </div>
+
+          <!-- Primary Submit CTA -->
+          <button id="submit-auth-btn" type="submit" class="min-h-[56px] w-full mt-1 px-6 py-3.5 rounded-lg bg-light-primary text-light-on-primary hover:bg-forest-green/90 active:scale-[0.99] transition-all font-headline text-label-lg font-semibold inline-flex items-center justify-center gap-2 cursor-pointer">
+            <span id="submit-btn-text">Sign In to Farmer Dashboard</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <!-- Instant Role Portal Routing -->
+          <div class="pt-3 border-t border-light-outline-variant/60 flex flex-col gap-2">
+            <span class="text-label-sm text-light-on-surface-variant text-center">Or jump directly into a restricted role portal:</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <a href="../farmer-dashboard-simple/FarmerDashboardSimple.html" class="min-h-[44px] px-3 rounded-md border border-light-outline-variant hover:border-light-primary hover:bg-light-secondary-container/40 text-label-md font-semibold text-light-on-surface inline-flex items-center justify-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">agriculture</span>
+                <span>Farmer Portal</span>
+              </a>
+              <a href="../buyer-marketplace/BuyerMarketplace.html" class="min-h-[44px] px-3 rounded-md border border-light-outline-variant hover:border-light-primary hover:bg-light-secondary-container/40 text-label-md font-semibold text-light-on-surface inline-flex items-center justify-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">storefront</span>
+                <span>Buyer Portal</span>
+              </a>
+              <a href="../orders-matching/OrdersAndMatching.html" class="min-h-[44px] px-3 rounded-md border border-light-outline-variant hover:border-light-primary hover:bg-light-secondary-container/40 text-label-md font-semibold text-light-on-surface inline-flex items-center justify-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">admin_panel_settings</span>
+                <span>Admin Portal</span>
+              </a>
+            </div>
+          </div>
+
+          <p class="text-label-sm text-light-on-surface-variant text-center">
+            Need help signing in? Call Toll-Free Farmer Desk: <span class="font-mono text-light-primary font-semibold">1800-120-4500</span>
+          </p>
+        </form>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-lg bg-forest-green text-light-on-primary text-label-md font-semibold shadow-lg"></div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      const ROLE_CONFIG = {
+        farmer: {
+          dest: '../farmer-dashboard-simple/FarmerDashboardSimple.html',
+          icon: 'dashboard_customize',
+          title: 'Specialized Farmer Experience',
+          desc: 'Routes to the Farmer Portal with access restricted to Dashboard, Create Listing, and Profile.',
+          orgLabel: 'Village / District',
+          orgPlaceholder: 'e.g. Sanwer, Indore',
+          signinCta: 'Sign In to Farmer Dashboard',
+          registerCta: 'Register & Open Farmer Dashboard',
+          redirectMsg: 'Opening Farmer Portal...'
+        },
+        buyer: {
+          dest: '../buyer-marketplace/BuyerMarketplace.html',
+          icon: 'storefront',
+          title: 'Standard Marketplace Access',
+          desc: 'Routes to the Buyer Portal with access restricted to the Buyer Marketplace.',
+          orgLabel: 'Business Name & City',
+          orgPlaceholder: 'e.g. FreshMart Retail, Pune',
+          signinCta: 'Sign In to Buyer Marketplace',
+          registerCta: 'Register & Enter Buyer Marketplace',
+          redirectMsg: 'Opening Buyer Portal...'
+        },
+        admin: {
+          dest: '../orders-matching/OrdersAndMatching.html',
+          icon: 'admin_panel_settings',
+          title: 'Administrator Operations Portal',
+          desc: 'Routes to the Admin Portal with access restricted to Orders, Matching & Delivery.',
+          orgLabel: 'Admin Region / Hub',
+          orgPlaceholder: 'e.g. Central Mandi Ops, Indore',
+          signinCta: 'Sign In to Admin Portal',
+          registerCta: 'Register & Open Admin Portal',
+          redirectMsg: 'Opening Admin Portal...'
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const initialRole = ROLE_CONFIG[params.get('role')] ? params.get('role') : 'farmer';
+
+      let selectedRole = initialRole; // 'farmer' | 'buyer' | 'admin'
+      let authMode = 'signin';        // 'signin' | 'register'
+
+      const roleButtons = {
+        farmer: document.getElementById('role-farmer'),
+        buyer: document.getElementById('role-buyer'),
+        admin: document.getElementById('role-admin')
+      };
+      const roleNoteIcon = document.getElementById('role-note-icon');
+      const roleNoteTitle = document.getElementById('role-note-title');
+      const roleNoteDesc = document.getElementById('role-note-desc');
+      const labelOrgLoc = document.getElementById('label-org-loc');
+      const inputOrgLoc = document.getElementById('input-org-loc');
+      const submitBtnText = document.getElementById('submit-btn-text');
+
+      const tabSignin = document.getElementById('tab-signin');
+      const tabRegister = document.getElementById('tab-register');
+      const registerFields = document.getElementById('register-fields');
+
+      const ACTIVE_ROLE_CLASS = 'text-left p-4 rounded-lg border-2 border-light-primary bg-light-secondary-container/50 flex flex-col gap-2.5 transition-all cursor-pointer';
+      const IDLE_ROLE_CLASS = 'text-left p-4 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex flex-col gap-2.5 transition-all cursor-pointer';
+
+      function updateUI() {
+        const cfg = ROLE_CONFIG[selectedRole];
+        const isRegister = authMode === 'register';
+
+        Object.keys(roleButtons).forEach((roleKey) => {
+          const active = roleKey === selectedRole;
+          roleButtons[roleKey].setAttribute('aria-pressed', active ? 'true' : 'false');
+          roleButtons[roleKey].className = active ? ACTIVE_ROLE_CLASS : IDLE_ROLE_CLASS;
+        });
+
+        roleNoteIcon.textContent = cfg.icon;
+        roleNoteTitle.textContent = cfg.title;
+        roleNoteDesc.textContent = cfg.desc;
+        labelOrgLoc.textContent = cfg.orgLabel;
+        inputOrgLoc.placeholder = cfg.orgPlaceholder;
+        submitBtnText.textContent = isRegister ? cfg.registerCta : cfg.signinCta;
+
+        registerFields.classList.toggle('hidden', !isRegister);
+      }
+
+      Object.keys(roleButtons).forEach((roleKey) => {
+        roleButtons[roleKey].addEventListener('click', () => {
+          selectedRole = roleKey;
+          updateUI();
+        });
+      });
+
+      tabSignin.addEventListener('click', () => {
+        authMode = 'signin';
+        tabSignin.setAttribute('aria-selected', 'true');
+        tabSignin.className = 'min-h-[48px] px-4 rounded-sm bg-light-primary text-light-on-primary text-label-md font-semibold cursor-pointer';
+        tabRegister.setAttribute('aria-selected', 'false');
+        tabRegister.className = 'min-h-[48px] px-4 rounded-sm text-light-on-surface-variant text-label-md font-semibold cursor-pointer';
+        updateUI();
+      });
+
+      tabRegister.addEventListener('click', () => {
+        authMode = 'register';
+        tabRegister.setAttribute('aria-selected', 'true');
+        tabRegister.className = 'min-h-[48px] px-4 rounded-sm bg-light-primary text-light-on-primary text-label-md font-semibold cursor-pointer';
+        tabSignin.setAttribute('aria-selected', 'false');
+        tabSignin.className = 'min-h-[48px] px-4 rounded-sm text-light-on-surface-variant text-label-md font-semibold cursor-pointer';
+        updateUI();
+      });
+
+      document.getElementById('send-otp-btn').addEventListener('click', () => {
+        const mobile = document.getElementById('input-mobile').value.trim();
+        if (!/^\d{10}$/.test(mobile)) {
+          showToast('Please enter a valid 10-digit mobile number');
+          return;
+        }
+        showToast('OTP sent to +91 ' + mobile + ' (Demo: 4829)');
+      });
+
+      document.getElementById('auth-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const mobile = document.getElementById('input-mobile').value.trim();
+        const otp = document.getElementById('input-otp').value.trim();
+        if (!/^\d{10}$/.test(mobile)) {
+          showToast('Enter a valid 10-digit mobile number');
+          return;
+        }
+        if (!/^\d{4}$/.test(otp)) {
+          showToast('Enter the 4-digit OTP');
+          return;
+        }
+        const cfg = ROLE_CONFIG[selectedRole];
+        showToast(cfg.redirectMsg);
+        setTimeout(() => { window.location.href = cfg.dest; }, 650);
+      });
+
+      // Language Toggle
+      const langToggle = document.getElementById('lang-toggle');
+      const langLabel = document.getElementById('lang-label');
+      let isHindi = false;
+      langToggle.addEventListener('click', () => {
+        isHindi = !isHindi;
+        langLabel.textContent = isHindi ? 'English' : 'हिन्दी';
+        showToast(isHindi ? 'भाषा हिन्दी में बदली गई' : 'Language switched to English');
+      });
+
+      updateUI();
+    })();
+  </script>
+
+
+</body></html>

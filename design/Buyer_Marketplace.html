@@ -1,0 +1,867 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Marketplace — FarmConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ef23fe60d02e083c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#1B5E36',
+        'fresh-green': '#4CAF50',
+        'soft-off-white': '#F8FAF6',
+        'warm-yellow': '#F4C95D',
+        'dark-charcoal': '#202820',
+        'pure-white': '#FFFFFF',
+        'success': '#1B5E36',
+        'warning': '#957203',
+        'light-primary': '#1B5E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C3FFCF',
+        'light-on-primary-container': '#00391B',
+        'light-secondary': '#006E1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAF3E8',
+        'light-on-secondary-container': '#09522B',
+        'light-tertiary': '#775A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F4C95D',
+        'light-on-tertiary-container': '#202820',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF6',
+        'light-on-background': '#202820',
+        'light-surface': '#F8FAF6',
+        'light-surface-dim': '#D8DBD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F0',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E1E3DF',
+        'light-on-surface': '#202820',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#707970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1ED',
+        'light-inverse-primary': '#92D6A3',
+        'dark-primary': '#92D6A3',
+        'dark-on-primary': '#00391B',
+        'dark-primary-container': '#1B5E36',
+        'dark-on-primary-container': '#C3FFCF',
+        'dark-secondary': '#78DC77',
+        'dark-on-secondary': '#00390A',
+        'dark-secondary-container': '#09522B',
+        'dark-on-secondary-container': '#C8FFC0',
+        'dark-tertiary': '#F4C95D',
+        'dark-on-tertiary': '#202820',
+        'dark-tertiary-container': '#5A4400',
+        'dark-on-tertiary-container': '#FFDF97',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E1E3DF',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1A',
+        'dark-surface-container': '#1D201E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E1E3DF',
+        'dark-surface-variant': '#404941',
+        'dark-on-surface-variant': '#C0C9BE',
+        'dark-outline': '#8A9389',
+        'dark-outline-variant': '#404941',
+        'dark-inverse-surface': '#E1E3DF',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#296A41',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <a href="#marketplace" class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+            </span>
+            <div>
+              <span class="font-headline text-title-lg text-light-on-surface block leading-tight">FarmConnect</span>
+              <span class="text-label-sm text-light-primary hidden sm:block">Buyer Marketplace</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Buyer Nav (Buyer Role Only) -->
+        <nav aria-label="Buyer navigation" class="hidden md:flex items-center gap-6">
+          <a href="#marketplace" class="text-label-lg text-light-primary font-semibold">Buyer Marketplace</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2.5">
+          <button id="lang-toggle" type="button" aria-label="Switch language" class="hidden sm:inline-flex min-h-[48px] px-3.5 rounded-md border border-light-outline-variant bg-light-surface-container-low text-label-md text-light-on-surface hover:bg-light-secondary-container items-center gap-1.5 cursor-pointer transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">translate</span>
+            <span id="lang-label" data-design-text-token="label-md">हिन्दी</span>
+          </button>
+
+          <!-- Prominent Post Demand CTA -->
+          <button id="open-post-demand-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="min-h-[48px] px-4 sm:px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 transition-colors inline-flex items-center gap-2 shrink-0 cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">post_add</span>
+            <span id="post-demand-cta" data-design-text-token="label-lg" class="text-label-lg">Post Demand</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="marketplace" class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-6 py-6 pb-24 md:pb-12 flex flex-col gap-6">
+
+      <!-- Clean Search Hero Strip -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h1 id="hero-title" class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">
+            Source Fresh Harvest Direct from Farms
+          </h1>
+          <span id="results-count" class="text-label-md text-light-primary font-semibold shrink-0">Showing 8 farm lots</span>
+        </div>
+
+        <!-- COMPONENT: input-field-search -->
+        <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="block">
+          <span class="sr-only">Search agricultural products, farmers, or locations</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-light-on-surface-variant text-[22px]">search</span>
+            <input id="search-input" type="search" placeholder="Search Desi Potato (Jyoti), Basmati Rice (1121), Maize (Corn), or location..." class="min-h-[52px] w-full rounded-full border border-light-outline-variant bg-light-surface-container-low pl-12 pr-4 py-3 text-body-lg text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+        </label>
+      </section>
+
+      <!-- Filters Bar -->
+      <section aria-label="Marketplace filters" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Crop</span>
+            <select id="filter-crop" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value>All Crops</option>
+              <option value="Desi Potato (Jyoti)">Desi Potato (Jyoti)</option>
+              <option value="Red Nashik Onion">Red Nashik Onion</option>
+              <option value="Sharbati Wheat">Sharbati Wheat</option>
+              <option value="Basmati Rice (1121)">Basmati Rice (1121)</option>
+              <option value="Hybrid Red Tomato">Hybrid Red Tomato</option>
+              <option value="Yellow Mustard (Sarson)">Yellow Mustard (Sarson)</option>
+              <option value="Maize (Corn)">Maize (Corn)</option>
+              <option value="Soybean">Soybean</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Location</span>
+            <select id="filter-location" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value>All Locations</option>
+              <option value="Indore, MP">Indore, MP</option>
+              <option value="Nashik, MH">Nashik, MH</option>
+              <option value="Karnal, HR">Karnal, HR</option>
+              <option value="Agra, UP">Agra, UP</option>
+              <option value="Alwar, RJ">Alwar, RJ</option>
+              <option value="Sehore, MP">Sehore, MP</option>
+              <option value="Chhindwara, MP">Chhindwara, MP</option>
+              <option value="Ujjain, MP">Ujjain, MP</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Grade</span>
+            <select id="filter-grade" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value>All Grades</option>
+              <option value="Grade A+">Grade A+</option>
+              <option value="Grade A">Grade A</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Min Quantity</span>
+            <select id="filter-qty" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="0">Any Quantity</option>
+              <option value="50">50+ Quintals</option>
+              <option value="100">100+ Quintals</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1 col-span-2 sm:col-span-1">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Price Range (/ qtl)</span>
+            <select id="filter-price" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value>All Prices</option>
+              <option value="under2500">Under ₹2,500</option>
+              <option value="2500to4000">₹2,500 – ₹4,000</option>
+              <option value="above4000">Above ₹4,000</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Unified 8-Crop Marketplace Grid -->
+      <section aria-label="Available farm produce">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 id="grid-heading" class="font-headline text-title-lg md:text-headline-md text-light-on-surface">Available Farm Produce</h2>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Verified farmers with direct below-mandi pricing</p>
+          </div>
+          <button id="reset-filters-btn" type="button" class="hidden min-h-[44px] px-4 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+            Reset Filters
+          </button>
+        </div>
+
+        <div id="produce-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+
+          <!-- Card 1: Basmati Rice -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(32,40,32,0.05)] flex flex-col h-full">
+            <div class="relative h-48 bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGRPlU4BJUuLEGLg0i3Q-5JH1VG89P7bt-M5Vesz9ZJfMG8rw6Jx8AvLQYEiZu3CFgyto0c08VNMsFAkQs_tn0DjIbXCWAgvN19b4m0xW19U6Im77RLntcCwh2DYmHsBKVZ78bM6mnTSEFSjAZdNLQw6ojSugtZKTu1Yfi-dKCiX8njRGxrpOCYITO_BqPsoId1scfLtYCe17yr2JjBSWjISlSm6AIpDRdKoYKUhNRiIBE" alt="Basmati Rice (1121)" class="w-full h-full object-cover" data-stitch-original-src="02503d6c3c51dabd===../../images/crop_rice.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-primary text-label-sm font-semibold">Grade A+</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>4.9 ★ (98% on-time)
+              </span>
+            </div>
+            <header class="p-4 pb-2 flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Basmati Rice (1121)</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Rajinder Kaur • Karnal, HR</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-headline text-title-lg text-light-primary tabular-nums">₹6,200</span>
+                <p class="text-label-sm text-light-on-surface-variant">per quintal</p>
+              </div>
+            </header>
+            <div class="px-4 py-2 flex items-center justify-between text-label-md border-t border-light-surface-container-high mt-auto">
+              <span class="text-light-on-surface tabular-nums">150 Quintals available</span>
+              <span class="text-light-secondary font-semibold tabular-nums">Mandi: ₹6,450/qtl</span>
+            </div>
+            <footer class="p-4 pt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" class="min-h-[48px] px-3 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+                View Details
+              </button>
+              <button type="button" class="min-h-[48px] px-3 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">
+                Make Offer
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2: Desi Potato -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(32,40,32,0.05)] flex flex-col h-full">
+            <div class="relative h-48 bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0CbcHZ3mZIJNLsgD7awo6SwUfpoaT9RRE35Y-jvk8OmVml4tF9Oo6oPG2SUrymOnrNtTAUioRPhqXWeazPcPR91hasjscXPzvDxWuyBs-4HzBVc75fHwv59T0oZ_fVz3wX9mShBLissi9y1I7qNubbaPmoj93P5LLAfjLA9-W-42NI3Cmm8Qej1RfrqH1_yFIDRkmiz34NLh-pc3Svm5eKGF-oA7LyQ4l57gijfwHkDb_Ig" alt="Desi Potato (Jyoti)" class="w-full h-full object-cover" data-stitch-original-src="d7ede8ef1aea0264===../../images/crop_potato.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-primary text-label-sm font-semibold">Grade A</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>4.8 ★ (96% on-time)
+              </span>
+            </div>
+            <header class="p-4 pb-2 flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Desi Potato (Jyoti)</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Ramesh Patel • Indore, MP</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-headline text-title-lg text-light-primary tabular-nums">₹2,150</span>
+                <p class="text-label-sm text-light-on-surface-variant">per quintal</p>
+              </div>
+            </header>
+            <div class="px-4 py-2 flex items-center justify-between text-label-md border-t border-light-surface-container-high mt-auto">
+              <span class="text-light-on-surface tabular-nums">45 Quintals available</span>
+              <span class="text-light-secondary font-semibold tabular-nums">Mandi: ₹2,280/qtl</span>
+            </div>
+            <footer class="p-4 pt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" class="min-h-[48px] px-3 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+                View Details
+              </button>
+              <button type="button" class="min-h-[48px] px-3 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">
+                Make Offer
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3: Red Nashik Onion -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(32,40,32,0.05)] flex flex-col h-full">
+            <div class="relative h-48 bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBy7HvxMhuYfY0HrV2ROfKguREepNgHDtFO-pT0rTFSrJ-LbxkFN32A_dDEcasbkV4tjX7Dnvywg1PU-OdAMzw0yR1AhWrvZIvq7kJ5Uqq_ipgjgsowOOf4Yqtq0mgefnrDL5x0JVIqwjXWldzoBj6KQHLAc3giTolhfCF_iBh844hVp5eA1hODiXstk42UzUPQBUz61e9FXdoXwNmcydGquK1F_EhMVrXVTihMsgTOFnLjaw" alt="Red Nashik Onion" class="w-full h-full object-cover" data-stitch-original-src="be25cd9fda08cdab===../../images/crop_onion.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-primary text-label-sm font-semibold">Grade A</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>4.9 ★ (100% on-time)
+              </span>
+            </div>
+            <header class="p-4 pb-2 flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Red Nashik Onion</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Suresh Pawar • Nashik, MH</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-headline text-title-lg text-light-primary tabular-nums">₹2,600</span>
+                <p class="text-label-sm text-light-on-surface-variant">per quintal</p>
+              </div>
+            </header>
+            <div class="px-4 py-2 flex items-center justify-between text-label-md border-t border-light-surface-container-high mt-auto">
+              <span class="text-light-on-surface tabular-nums">80 Quintals available</span>
+              <span class="text-light-secondary font-semibold tabular-nums">Mandi: ₹2,740/qtl</span>
+            </div>
+            <footer class="p-4 pt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" class="min-h-[48px] px-3 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+                View Details
+              </button>
+              <button type="button" class="min-h-[48px] px-3 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">
+                Make Offer
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 4: Maize (Corn) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(32,40,32,0.05)] flex flex-col h-full">
+            <div class="relative h-48 bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCQnZNAK7y892iS150Yb_AGs8VqQHcF_30DzMujxSAv8_Al6wlzNR2xng9YkCSD_omnBw7xmKGh0C_7v3SmdFTckjWHCG0qeG88UXrOBgeyX5LnHsEEPd620WeKnte5VCViBm1d5ie2tShaLvAraIufKzJHrh7TsDrZP02TT7QYii_sGsOIqoObj67HYfPDzv1h4vTLwPJT3xWNq7vN_awCKgCisaWWXfcOTd-pEfmkCOf" alt="Maize (Corn)" class="w-full h-full object-cover" data-stitch-original-src="c16de4d6f174a88b===../../images/crop_maize.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-primary text-label-sm font-semibold">Grade A</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>4.8 ★ (95% on-time)
+              </span>
+            </div>
+            <header class="p-4 pb-2 flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Maize (Corn)</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Vikram Chouhan • Chhindwara, MP</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-headline text-title-lg text-light-primary tabular-nums">₹2,280</span>
+                <p class="text-label-sm text-light-on-surface-variant">per quintal</p>
+              </div>
+            </header>
+            <div class="px-4 py-2 flex items-center justify-between text-label-md border-t border-light-surface-container-high mt-auto">
+              <span class="text-light-on-surface tabular-nums">110 Quintals available</span>
+              <span class="text-light-secondary font-semibold tabular-nums">Mandi: ₹2,400/qtl</span>
+            </div>
+            <footer class="p-4 pt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" class="min-h-[48px] px-3 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+                View Details
+              </button>
+              <button type="button" class="min-h-[48px] px-3 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">
+                Make Offer
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 5: Sharbati Wheat -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(32,40,32,0.05)] flex flex-col h-full">
+            <div class="relative h-48 bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLNNh2oLnuF-ncHjeNx7H9s62_Sg9VhDfkCIdP2CHaXYRlaGt2ZPn72kxiJBWoSilL9DvK_kEx4xFMHFwTuguE7EkyrTDruqzZ6SzOWLQFTbyUDz8UNvpDikNiYD7s4pNZ2UnWDrFwXHD6w9S2HVUtarmvONHUAouImxJSnFfRdeDBUB8YRyXqRmy-GO2AHNgqrCFtgDBBYy396lghBBfEgPkU3E7H8NbYhgscY_jAgqlPzg" alt="Sharbati Wheat" class="w-full h-full object-cover" data-stitch-original-src="76be40ac8c06dbf1===../../images/crop_wheat.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-primary text-label-sm font-semibold">Grade A+</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm">Listed 2h ago</span>
+            </div>
+            <header class="p-4 pb-2 flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Sharbati Wheat</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Harpreet Singh • Sehore, MP</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-headline text-title-lg text-light-primary tabular-nums">₹2,950</span>
+                <p class="text-label-sm text-light-on-surface-variant">per quintal</p>
+              </div>
+            </header>
+            <div class="px-4 py-2 flex items-center justify-between text-label-md border-t border-light-surface-container-high mt-auto">
+              <span class="text-light-on-surface tabular-nums">120 Quintals available</span>
+              <span class="text-light-secondary font-semibold tabular-nums">Mandi: ₹3,080/qtl</span>
+            </div>
+            <footer class="p-4 pt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" class="min-h-[48px] px-3 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+                View Details
+              </button>
+              <button type="button" class="min-h-[48px] px-3 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">
+                Make Offer
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 6: Yellow Mustard (Sarson) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(32,40,32,0.05)] flex flex-col h-full">
+            <div class="relative h-48 bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4F6hVqXWBvorX1v8ivCdR0CRiQu9EjR2Pk37Mv_w006VTnx8T4sheVPfEmSiPQTeBip8pIblGMTIBHGK_uEUe4rCZ68kqO4xUBjsHj0F_qyexc6DDu5ZTGZ9hSgPvJ09VKGQ6PSV8sguD0BpOeZ1heBC0IJZ_XAMD8Fhek9tEWMGacLM_5oWO69oOQH-P6E0cscnJtt7uDCty_LCLeCBeLvBjWB4PgyuXDHbyfuN9bWrQhWg" alt="Yellow Mustard (Sarson)" class="w-full h-full object-cover" data-stitch-original-src="848bdc64622babda===../../images/crop_mustard.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-primary text-label-sm font-semibold">Grade A</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>4.8 ★ (95% on-time)
+              </span>
+            </div>
+            <header class="p-4 pb-2 flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Yellow Mustard (Sarson)</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Mahendra Yadav • Alwar, RJ</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-headline text-title-lg text-light-primary tabular-nums">₹5,450</span>
+                <p class="text-label-sm text-light-on-surface-variant">per quintal</p>
+              </div>
+            </header>
+            <div class="px-4 py-2 flex items-center justify-between text-label-md border-t border-light-surface-container-high mt-auto">
+              <span class="text-light-on-surface tabular-nums">60 Quintals available</span>
+              <span class="text-light-secondary font-semibold tabular-nums">Mandi: ₹5,600/qtl</span>
+            </div>
+            <footer class="p-4 pt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" class="min-h-[48px] px-3 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+                View Details
+              </button>
+              <button type="button" class="min-h-[48px] px-3 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">
+                Make Offer
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 7: Hybrid Red Tomato -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(32,40,32,0.05)] flex flex-col h-full">
+            <div class="relative h-48 bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuzFND7vi8GQ9wJG7t7wN0SVTwOsRpqmsQWPyTFu18YQQi5Xsv8DuV2X75zAEENa5TEzE4JdgYr4X_e3ik0Rmk86tXcuBLSaQKch85faSz6lW4uSSzn8UmJN_inFyBa_GOoVOcnD1kybSRpNV58xgQw0zU4kq2tbUQQ3DLXszFg5Atb10GTaYlAw4C58IBoOE6akCCUwhBdHdak9abtoEjFbxr7Tvk6mxeedy8CEkNj4iH5WM" alt="Hybrid Red Tomato" class="w-full h-full object-cover" data-stitch-original-src="7ef33776cd4a3b18===../../images/crop_tomato.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-primary text-label-sm font-semibold">Grade A</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm">Fresh Pick</span>
+            </div>
+            <header class="p-4 pb-2 flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Hybrid Red Tomato</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Kavita Devi • Agra, UP</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-headline text-title-lg text-light-primary tabular-nums">₹1,850</span>
+                <p class="text-label-sm text-light-on-surface-variant">per quintal</p>
+              </div>
+            </header>
+            <div class="px-4 py-2 flex items-center justify-between text-label-md border-t border-light-surface-container-high mt-auto">
+              <span class="text-light-on-surface tabular-nums">30 Quintals available</span>
+              <span class="text-light-secondary font-semibold tabular-nums">Mandi: ₹1,980/qtl</span>
+            </div>
+            <footer class="p-4 pt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" class="min-h-[48px] px-3 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+                View Details
+              </button>
+              <button type="button" class="min-h-[48px] px-3 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">
+                Make Offer
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 8: Soybean -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-[0_2px_8px_rgba(32,40,32,0.05)] flex flex-col h-full">
+            <div class="relative h-48 bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsAoGMWqbaIKGYFD7sI_r-XQQ4cI6qifVfVvckzt_2o9jbQs8YXKPpCQE-B_wyUJDA6_q-4gFYBIrtLOJzBy0NdbPuMKwnxJcWwLPl_dzM6RKFdcmU_q-r2fpKVrV-35gBX-BNJaCmaB5ioYChPXZicdoHWr0h8YOHZjSqyLaYgY6e7AO1T7pyWGOp4ol_ctvS47BJVeoLeuGxtoSK-n-Ifh5uNC-yOQvs8_mur44-I5Mn8s0" alt="Soybean" class="w-full h-full object-cover" data-stitch-original-src="e31452268766102a===../../images/crop_soybean.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-primary text-label-sm font-semibold">Grade A+</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm">Listed 4h ago</span>
+            </div>
+            <header class="p-4 pb-2 flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Soybean</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Dinesh Verma • Ujjain, MP</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-headline text-title-lg text-light-primary tabular-nums">₹4,650</span>
+                <p class="text-label-sm text-light-on-surface-variant">per quintal</p>
+              </div>
+            </header>
+            <div class="px-4 py-2 flex items-center justify-between text-label-md border-t border-light-surface-container-high mt-auto">
+              <span class="text-light-on-surface tabular-nums">95 Quintals available</span>
+              <span class="text-light-secondary font-semibold tabular-nums">Mandi: ₹4,820/qtl</span>
+            </div>
+            <footer class="p-4 pt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" class="min-h-[48px] px-3 rounded-md border border-light-primary text-light-primary hover:bg-light-secondary-container text-label-md font-semibold cursor-pointer">
+                View Details
+              </button>
+              <button type="button" class="min-h-[48px] px-3 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-md font-semibold cursor-pointer">
+                Make Offer
+              </button>
+            </footer>
+          </article>
+
+        </div>
+
+        <!-- Empty Filter State -->
+        <div id="empty-state" class="hidden bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-8 text-center">
+          <span class="material-symbols-outlined text-[40px] text-light-outline mb-2" aria-hidden="true">search_off</span>
+          <h3 class="font-headline text-title-lg text-light-on-surface">No matching farm lots found</h3>
+          <p class="text-body-md text-light-on-surface-variant mt-1 mb-4">Try clearing one of your filters or searching another crop.</p>
+          <button id="empty-reset-btn" type="button" class="min-h-[48px] px-5 rounded-md bg-light-primary text-light-on-primary text-label-lg font-semibold cursor-pointer">
+            Show All 8 Crops
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (Buyer Role Only) -->
+    <nav aria-label="Mobile buyer navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-2 py-1.5 shadow-[0_-4px_16px_rgba(32,40,32,0.06)]">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="#marketplace" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md bg-light-secondary-container/70 text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-sm" class="text-label-sm">Buyer Marketplace</span>
+        </a>
+        <button id="open-post-demand-mobile" type="button" class="min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md bg-light-primary text-light-on-primary cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">post_add</span>
+          <span data-design-text-token="label-sm" class="text-label-sm">Post Demand</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Post Bulk Demand Modal -->
+  <div id="demand-modal" class="hidden fixed inset-0 z-50 bg-dark-charcoal/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="demand-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg w-full max-w-md p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="demand-modal-title" class="font-headline text-headline-md text-light-on-surface">Post Bulk Demand</h2>
+        <button id="close-demand-modal" type="button" aria-label="Close modal" class="w-11 h-11 rounded-md border border-light-outline-variant flex items-center justify-center text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="demand-form" class="flex flex-col gap-3.5">
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md text-light-on-surface">Crop</span>
+          <select id="demand-crop-input" class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md text-light-on-surface">
+            <option>Red Nashik Onion</option>
+            <option>Desi Potato (Jyoti)</option>
+            <option>Sharbati Wheat</option>
+            <option>Basmati Rice (1121)</option>
+            <option>Hybrid Red Tomato</option>
+            <option>Yellow Mustard (Sarson)</option>
+            <option>Maize (Corn)</option>
+            <option>Soybean</option>
+          </select>
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md text-light-on-surface">Quantity (qtl)</span>
+            <input id="demand-qty-input" type="number" min="5" value="100" required class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 font-mono text-body-lg text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md text-light-on-surface">Target Price (₹/qtl)</span>
+            <input id="demand-price-input" type="number" min="100" value="2550" required class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 font-mono text-body-lg text-light-on-surface">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md text-light-on-surface">Delivery City</span>
+          <input id="demand-city-input" type="text" value="Pune, MH" required class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md text-light-on-surface">
+        </label>
+        <button type="submit" class="min-h-[52px] w-full rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-lg font-semibold cursor-pointer">
+          Submit Demand Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Details Modal -->
+  <div id="details-modal" class="hidden fixed inset-0 z-50 bg-dark-charcoal/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="details-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg w-full max-w-md p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="details-title" class="font-headline text-headline-md text-light-on-surface">Crop Lot Details</h2>
+        <button id="close-details-modal" type="button" aria-label="Close modal" class="w-11 h-11 rounded-md border border-light-outline-variant flex items-center justify-center text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-2 text-body-md">
+        <p class="font-headline text-title-lg text-light-on-surface" id="details-crop"></p>
+        <p class="text-light-on-surface-variant" id="details-farmer"></p>
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="p-3 rounded-md bg-light-surface-container-low">
+            <span class="text-label-sm text-light-on-surface-variant block">Asking Price</span>
+            <span id="details-price" class="font-headline text-title-lg text-light-primary tabular-nums"></span>
+          </div>
+          <div class="p-3 rounded-md bg-light-surface-container-low">
+            <span class="text-label-sm text-light-on-surface-variant block">Available Stock</span>
+            <span id="details-qty" class="font-headline text-title-lg text-light-on-surface tabular-nums"></span>
+          </div>
+        </div>
+        <p id="details-mandi" class="text-label-md text-light-secondary font-semibold pt-1"></p>
+      </div>
+      <button id="details-make-offer-btn" type="button" class="min-h-[52px] w-full rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-lg font-semibold cursor-pointer">
+        Make Offer on This Lot
+      </button>
+    </div>
+  </div>
+
+  <!-- Make Offer Modal -->
+  <div id="offer-modal" class="hidden fixed inset-0 z-50 bg-dark-charcoal/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="offer-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg w-full max-w-md p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="offer-title" class="font-headline text-headline-md text-light-on-surface">Make Direct Offer</h2>
+        <button id="close-offer-modal" type="button" aria-label="Close modal" class="w-11 h-11 rounded-md border border-light-outline-variant flex items-center justify-center text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="offer-crop-label" class="text-body-lg text-light-on-surface font-semibold"></p>
+      <form id="offer-form" class="flex flex-col gap-4">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-light-on-surface">Quantity (qtl)</span>
+            <input id="offer-qty-input" type="number" min="1" value="25" required class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 font-mono text-body-lg text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-light-on-surface">Your Price (₹ / qtl)</span>
+            <input id="offer-price-input" type="number" min="100" required class="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 font-mono text-body-lg text-light-on-surface">
+          </label>
+        </div>
+        <button type="submit" class="min-h-[52px] w-full rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 text-label-lg font-semibold cursor-pointer">
+          Send Offer to Farmer
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 rounded-md shadow-lg text-label-lg"></div>
+
+  <script>
+    (function () {
+      var grid = document.getElementById('produce-grid');
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('article'));
+      var searchInput = document.getElementById('search-input');
+      var filterCrop = document.getElementById('filter-crop');
+      var filterLocation = document.getElementById('filter-location');
+      var filterGrade = document.getElementById('filter-grade');
+      var filterQty = document.getElementById('filter-qty');
+      var filterPrice = document.getElementById('filter-price');
+      var resultsCount = document.getElementById('results-count');
+      var emptyState = document.getElementById('empty-state');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var emptyResetBtn = document.getElementById('empty-reset-btn');
+      var toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(function () { toastEl.classList.add('hidden'); }, 2800);
+      }
+
+      // Extract card metadata once
+      var cardData = cards.map(function (card) {
+        var crop = card.querySelector('h3').textContent.trim();
+        var farmerLoc = card.querySelector('header p').textContent.trim();
+        var location = (farmerLoc.split('•')[1] || '').trim();
+        var grade = card.querySelector('span').textContent.trim();
+        var priceText = card.querySelector('header .text-right span').textContent.replace(/[^\d]/g, '');
+        var price = Number(priceText) || 0;
+        var qtyText = card.querySelector('.border-t span').textContent.replace(/[^\d]/g, '');
+        var qty = Number(qtyText) || 0;
+        var mandiText = card.querySelector('.border-t .text-light-secondary').textContent.trim();
+        return { el: card, crop: crop, farmerLoc: farmerLoc, location: location, grade: grade, price: price, qty: qty, mandi: mandiText };
+      });
+
+      function applyFilters() {
+        var q = searchInput.value.trim().toLowerCase();
+        var c = filterCrop.value;
+        var loc = filterLocation.value;
+        var g = filterGrade.value;
+        var minQ = Number(filterQty.value) || 0;
+        var pRange = filterPrice.value;
+        var visible = 0;
+
+        cardData.forEach(function (item) {
+          var matchSearch = !q || item.crop.toLowerCase().indexOf(q) !== -1 || item.farmerLoc.toLowerCase().indexOf(q) !== -1;
+          var matchCrop = !c || item.crop === c;
+          var matchLoc = !loc || item.location === loc;
+          var matchGrade = !g || item.grade === g;
+          var matchQty = item.qty >= minQ;
+          var matchPrice = true;
+          if (pRange === 'under2500') matchPrice = item.price < 2500;
+          else if (pRange === '2500to4000') matchPrice = item.price >= 2500 && item.price <= 4000;
+          else if (pRange === 'above4000') matchPrice = item.price > 4000;
+
+          var show = matchSearch && matchCrop && matchLoc && matchGrade && matchQty && matchPrice;
+          item.el.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        resultsCount.textContent = 'Showing ' + visible + (visible === 1 ? ' farm lot' : ' farm lots');
+        emptyState.classList.toggle('hidden', visible > 0);
+        var hasFilters = Boolean(q || c || loc || g || minQ || pRange);
+        resetBtn.classList.toggle('hidden', !hasFilters);
+      }
+
+      function resetAll() {
+        searchInput.value = '';
+        filterCrop.value = '';
+        filterLocation.value = '';
+        filterGrade.value = '';
+        filterQty.value = '0';
+        filterPrice.value = '';
+        applyFilters();
+      }
+
+      [searchInput, filterCrop, filterLocation, filterGrade, filterQty, filterPrice].forEach(function (el) {
+        el.addEventListener('input', applyFilters);
+        el.addEventListener('change', applyFilters);
+      });
+      resetBtn.addEventListener('click', resetAll);
+      emptyResetBtn.addEventListener('click', resetAll);
+
+      // View Details & Make Offer Modals
+      var detailsModal = document.getElementById('details-modal');
+      var offerModal = document.getElementById('offer-modal');
+      var currentItem = null;
+
+      function openOffer(item) {
+        currentItem = item;
+        document.getElementById('offer-crop-label').textContent = item.crop + ' — ' + item.farmerLoc;
+        document.getElementById('offer-price-input').value = item.price;
+        document.getElementById('offer-qty-input').value = Math.min(25, item.qty);
+        offerModal.classList.remove('hidden');
+      }
+
+      cards.forEach(function (card, idx) {
+        var btns = card.querySelectorAll('footer button');
+        var item = cardData[idx];
+        if (btns[0]) {
+          btns[0].addEventListener('click', function () {
+            currentItem = item;
+            document.getElementById('details-crop').textContent = item.crop + ' (' + item.grade + ')';
+            document.getElementById('details-farmer').textContent = item.farmerLoc;
+            document.getElementById('details-price').textContent = '₹' + item.price.toLocaleString('en-IN') + ' / qtl';
+            document.getElementById('details-qty').textContent = item.qty + ' Quintals';
+            document.getElementById('details-mandi').textContent = item.mandi;
+            detailsModal.classList.remove('hidden');
+          });
+        }
+        if (btns[1]) {
+          btns[1].addEventListener('click', function () { openOffer(item); });
+        }
+      });
+
+      document.getElementById('close-details-modal').addEventListener('click', function () { detailsModal.classList.add('hidden'); });
+      document.getElementById('details-make-offer-btn').addEventListener('click', function () {
+        detailsModal.classList.add('hidden');
+        if (currentItem) openOffer(currentItem);
+      });
+      document.getElementById('close-offer-modal').addEventListener('click', function () { offerModal.classList.add('hidden'); });
+      document.getElementById('offer-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var qty = document.getElementById('offer-qty-input').value;
+        var price = Number(document.getElementById('offer-price-input').value).toLocaleString('en-IN');
+        offerModal.classList.add('hidden');
+        showToast('Offer sent: ' + qty + ' qtl ' + (currentItem ? currentItem.crop : '') + ' @ ₹' + price + '/qtl');
+      });
+
+      // Post Bulk Demand Modal
+      var demandModal = document.getElementById('demand-modal');
+      [document.getElementById('open-post-demand-btn'), document.getElementById('open-post-demand-mobile')].forEach(function (btn) {
+        if (btn && demandModal) {
+          btn.addEventListener('click', function () { demandModal.classList.remove('hidden'); });
+        }
+      });
+      var closeDemandBtn = document.getElementById('close-demand-modal');
+      if (closeDemandBtn && demandModal) {
+        closeDemandBtn.addEventListener('click', function () { demandModal.classList.add('hidden'); });
+      }
+      var demandForm = document.getElementById('demand-form');
+      if (demandForm && demandModal) {
+        demandForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var crop = document.getElementById('demand-crop-input').value;
+          var qty = document.getElementById('demand-qty-input').value;
+          var price = Number(document.getElementById('demand-price-input').value).toLocaleString('en-IN');
+          var city = document.getElementById('demand-city-input').value;
+          demandModal.classList.add('hidden');
+          showToast('Demand posted: ' + qty + ' qtl ' + crop + ' @ ₹' + price + '/qtl (' + city + ')');
+        });
+      }
+
+      // Language Toggle
+      var isHindi = false;
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        isHindi = !isHindi;
+        document.getElementById('lang-label').textContent = isHindi ? 'English' : 'हिन्दी';
+        document.getElementById('hero-title').textContent = isHindi ? 'खेत से सीधे ताज़ा फसल खरीदें' : 'Source Fresh Harvest Direct from Farms';
+        document.getElementById('post-demand-cta').textContent = isHindi ? 'थोक ऑर्डर डालें' : 'Post Demand';
+        document.getElementById('grid-heading').textContent = isHindi ? 'उपलब्ध कृषि उपज' : 'Available Farm Produce';
+      });
+    })();
+  </script>
+
+
+</body></html>

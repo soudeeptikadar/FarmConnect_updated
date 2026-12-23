@@ -1,0 +1,6 @@
+{
+  "name": "FarmConnect",
+  "description": "Direct farmer-to-buyer agricultural marketplace for transparent mandi-beating prices, crop listings, bulk demand matching, and escrow delivery tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
