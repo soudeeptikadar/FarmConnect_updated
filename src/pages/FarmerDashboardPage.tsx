@@ -207,9 +207,8 @@ export const FarmerDashboardPage: React.FC = () => {
                 <h1 className="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">
                   {isHindi ? `नमस्ते, ${profile.fullName}` : `Namaste, ${profile.fullName}`}
                 </h1>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-semibold">
-                  <MaterialIcon name="verified" className="text-[14px]" />
-                  <span>KYC Verified</span>
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant text-label-sm font-semibold">
+                  Farmer account
                 </span>
               </div>
               <p className="text-body-md text-light-on-surface-variant mt-0.5">
@@ -420,6 +419,16 @@ export const FarmerDashboardPage: React.FC = () => {
                       >
                         {req.pickupTiming}
                       </span>
+                      {req.deliveryDeadline && (
+                        <span className="ml-2 inline-block rounded-full bg-light-surface-container-low px-2.5 py-0.5 text-label-sm text-light-on-surface-variant">
+                          Delivery by {new Date(`${req.deliveryDeadline}T12:00:00`).toLocaleDateString('en-IN')}
+                        </span>
+                      )}
+                      {req.matchRequested && (
+                        <span className="mt-2 inline-block rounded-full bg-light-tertiary-container px-2.5 py-0.5 text-label-sm font-semibold text-light-on-tertiary-container">
+                          Admin requested an offer
+                        </span>
+                      )}
                       <h3 className="font-headline text-title-lg text-light-on-surface">
                         {req.crop}
                       </h3>

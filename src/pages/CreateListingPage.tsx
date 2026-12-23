@@ -59,6 +59,16 @@ function formatShortDate(val: string): string {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
+function dateInputValue(daysFromToday = 0): string {
+  const date = new Date();
+  date.setHours(12, 0, 0, 0);
+  date.setDate(date.getDate() + daysFromToday);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 export const CreateListingPage: React.FC = () => {
   const {
     queryParams,
@@ -88,7 +98,7 @@ export const CreateListingPage: React.FC = () => {
   const [fLocation, setFLocation] = useState(() => profile.farmLocation || 'Sanwer Village, Indore, MP');
   const [fQty, setFQty] = useState('45');
   const [fUnit, setFUnit] = useState<'Quintal' | 'kg'>('Quintal');
-  const [fDate, setFDate] = useState('2026-11-30');
+  const [fDate, setFDate] = useState(() => dateInputValue(3));
   const [fGrade, setFGrade] = useState<QualityGrade>('Grade A');
   const [fPrice, setFPrice] = useState(String(CROP_META['Desi Potato (Jyoti)'].defaultPrice));
   const [fDesc, setFDesc] = useState('');
@@ -99,7 +109,7 @@ export const CreateListingPage: React.FC = () => {
   const [bCrop, setBCrop] = useState<CropName>('Red Nashik Onion');
   const [bQty, setBQty] = useState('120');
   const [bGrade, setBGrade] = useState('Grade A or higher');
-  const [bDate, setBDate] = useState('2026-12-03');
+  const [bDate, setBDate] = useState(() => dateInputValue(7));
   const [bLocation, setBLocation] = useState('Market Yard, Gultekdi, Pune, Maharashtra');
   const [bPrice, setBPrice] = useState('2600');
   const [bPartialOk, setBPartialOk] = useState(true);
@@ -152,6 +162,10 @@ export const CreateListingPage: React.FC = () => {
 
   const handleFarmerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!fDate || fDate < dateInputValue()) {
+      showToast('Choose an availability date that is today or later.');
+      return;
+    }
     const finalQtl = Math.max(1, Math.round(qtyInQtl) || 1);
     const published = await addCropListing({
       crop: fCrop,
@@ -168,6 +182,10 @@ export const CreateListingPage: React.FC = () => {
 
   const handleBuyerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!bDate || bDate < dateInputValue()) {
+      showToast('Choose a delivery deadline that is today or later.');
+      return;
+    }
     const qty = Math.max(1, Number(bQty) || 1);
     const price = Math.max(100, Number(bPrice) || 100);
     const published = await postDemandOrder({
@@ -176,6 +194,7 @@ export const CreateListingPage: React.FC = () => {
       pricePerQtl: price,
       deliveryCity: bLocation.trim() || 'Pune, MH',
       gradeLabel: bGrade,
+      deliveryDeadline: bDate,
     });
     if (published) showToast(`Demand order submitted: ${qty} qtl ${bCrop}`);
   };
@@ -456,6 +475,7 @@ export const CreateListingPage: React.FC = () => {
                       </span>
                       <input
                         type="date"
+                        min={dateInputValue()}
                         value={fDate}
                         onChange={(e) => setFDate(e.target.value)}
                         className="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 text-body-lg text-light-on-surface focus:border-light-primary focus:outline-none"
@@ -744,6 +764,7 @@ export const CreateListingPage: React.FC = () => {
                     <span className="text-label-md text-light-on-surface">Delivery deadline</span>
                     <input
                       type="date"
+                      min={dateInputValue()}
                       value={bDate}
                       onChange={(e) => setBDate(e.target.value)}
                       className="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 text-body-lg text-light-on-surface focus:border-light-primary focus:outline-none"

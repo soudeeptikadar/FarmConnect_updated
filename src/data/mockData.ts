@@ -105,7 +105,7 @@ export const INITIAL_LISTINGS: CropListing[] = [
     ratingText: '4.8 ★ (96% on-time)',
     harvestDate: '2026-11-30',
     imageUrl: CROP_META['Desi Potato (Jyoti)'].img,
-    isOwnedByCurrentFarmer: true,
+    isOwnedByCurrentFarmer: false,
   },
   {
     id: 'lot-onion-1',
@@ -207,7 +207,7 @@ export const INITIAL_LISTINGS: CropListing[] = [
     ratingText: '4.8 ★ (96% on-time)',
     harvestDate: '2026-11-28',
     imageUrl: CROP_META['Sharbati Wheat'].img,
-    isOwnedByCurrentFarmer: true,
+    isOwnedByCurrentFarmer: false,
   },
   {
     id: 'lot-ramesh-onion',
@@ -221,7 +221,7 @@ export const INITIAL_LISTINGS: CropListing[] = [
     ratingText: '4.8 ★ (96% on-time)',
     harvestDate: '2026-11-30',
     imageUrl: CROP_META['Red Nashik Onion'].img,
-    isOwnedByCurrentFarmer: true,
+    isOwnedByCurrentFarmer: false,
   },
 ];
 
@@ -260,7 +260,7 @@ export const INITIAL_ORDERS: DemandOrder[] = [
     demandQtl: 120,
     acceptedQtl: 75,
     pricePerQtl: 2600,
-    escrowStatus: 'Escrow Payment: Held (₹1,95,000)',
+    escrowStatus: 'Payment integration not configured',
     batchInfo: 'Batch 1 (45 qtl from Suresh Pawar) • Truck MH-15-TR-4410',
     deliveredViaOtp: false,
     offers: [
@@ -317,7 +317,7 @@ export const INITIAL_ORDERS: DemandOrder[] = [
     demandQtl: 45,
     acceptedQtl: 45,
     pricePerQtl: 2150,
-    escrowStatus: 'Escrow Payment: Held (₹96,750)',
+    escrowStatus: 'Payment integration not configured',
     etaLabel: 'ETA: Today 5:30 PM',
     batchInfo: 'Batch 1 (45 qtl from Ramesh Patel) • Truck MP-09-TR-2180',
     deliveredViaOtp: false,
@@ -356,7 +356,7 @@ export const INITIAL_ORDERS: DemandOrder[] = [
     demandQtl: 90,
     acceptedQtl: 90,
     pricePerQtl: 2950,
-    escrowStatus: 'Escrow Payment: Released (₹2,65,500)',
+    escrowStatus: 'Payment integration not configured',
     batchInfo: 'Batch 1 (90 qtl from Ramesh Patel) • Delivered & OTP Verified',
     deliveredViaOtp: true,
     offers: [
@@ -382,7 +382,7 @@ export const INITIAL_ORDERS: DemandOrder[] = [
     demandQtl: 30,
     acceptedQtl: 0,
     pricePerQtl: 1850,
-    escrowStatus: 'Escrow Payment: Refunded (Expired lot)',
+    escrowStatus: 'Payment integration not configured',
     batchInfo: 'Awaiting farmer lot confirmation • Agra Hub',
     deliveredViaOtp: false,
     offers: [],
@@ -403,58 +403,22 @@ export const INITIAL_ORDERS: DemandOrder[] = [
 ];
 
 export const INITIAL_PROFILE: UserProfile = {
-  fullName: 'Ramesh Patel',
-  phone: '+91 98260 44120',
-  district: 'Indore, Madhya Pradesh',
+  fullName: '',
+  phone: '',
+  district: '',
   pincode: '',
-  village: 'Sanwer',
+  village: '',
   avatarUrl: FARMER_RAMESH_AVATAR,
-  farmLocation: 'Sanwer Road, Indore, MP (PIN 453551)',
-  farmArea: '12 Acres (Irrigated)',
-  primaryCrops: ['Desi Potato (Jyoti)', 'Sharbati Wheat', 'Red Nashik Onion'],
-  businessName: 'Patel Agro Retail • Wholesaler',
-  deliveryLocations: 'Indore Mandi, Bhopal, Pune',
-  upiId: 'ramesh.patel@oksbi',
-  bankLabel: 'State Bank of India •••• 4812',
+  farmLocation: '',
+  farmArea: '',
+  primaryCrops: [],
+  businessName: '',
+  deliveryLocations: '',
+  upiId: '',
+  bankLabel: '',
   notifOrderAlerts: true,
   notifMandiAlerts: true,
-  devices: [
-    {
-      id: 'dev-1',
-      label: 'Redmi Note 12 • Indore (This device)',
-      isCurrent: true,
-    },
-    {
-      id: 'dev-2',
-      label: 'Chrome on Windows • Indore (2d ago)',
-      isCurrent: false,
-    },
-  ],
+  devices: [],
 };
 
-export const INITIAL_TRANSACTIONS: PayoutTransaction[] = [
-  {
-    id: 'tx-1',
-    orderId: 'FC-ORD-4821',
-    crop: 'Desi Potato (Jyoti)',
-    date: 'Nov 26, 2026',
-    method: 'Settled via UPI',
-    amount: 42000,
-  },
-  {
-    id: 'tx-2',
-    orderId: 'FC-ORD-4810',
-    crop: 'Sharbati Wheat',
-    date: 'Nov 22, 2026',
-    method: 'Bank Transfer',
-    amount: 68500,
-  },
-  {
-    id: 'tx-3',
-    orderId: 'FC-ORD-4792',
-    crop: 'Red Nashik Onion',
-    date: 'Nov 18, 2026',
-    method: 'Settled via UPI',
-    amount: 38000,
-  },
-];
+export const INITIAL_TRANSACTIONS: PayoutTransaction[] = [];

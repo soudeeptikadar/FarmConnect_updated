@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { MaterialIcon } from '../components/MaterialIcon';
 import { useFarmConnect } from '../context/FarmConnectContext';
 import { OrderStatus } from '../types/farmconnect';
@@ -8,6 +8,7 @@ type FilterStatus = 'all' | OrderStatus;
 export const OrdersMatchingPage: React.FC = () => {
   const {
     navigate,
+    queryParams,
     isHindi,
     toggleLanguage,
     currentRole,
@@ -17,17 +18,24 @@ export const OrdersMatchingPage: React.FC = () => {
     updateOfferStatus,
     submitFarmerOfferToOrder,
     requestSmartMatch,
+    dispatchBuyerDemand,
     confirmOrderDeliveryOtp,
     showToast,
   } = useFarmConnect();
 
   const [accountView, setAccountView] = useState<'buyer' | 'farmer'>('buyer');
-  const [adminSection, setAdminSection] = useState<'demands' | 'marketplace'>('demands');
+  const [adminSection, setAdminSection] = useState<'demands' | 'marketplace'>(() =>
+    queryParams.get('section') === 'marketplace' ? 'marketplace' : 'demands'
+  );
   const [statusFilter, setStatusFilter] = useState<FilterStatus>('all');
   const [selectedOrderId, setSelectedOrderId] = useState<string>(orders[0]?.id ?? 'FC-ORD-4829');
   const [quickOfferQty, setQuickOfferQty] = useState('45');
   const [quickOfferPrice, setQuickOfferPrice] = useState('2590');
   const [otpInput, setOtpInput] = useState('');
+
+  useEffect(() => {
+    setAdminSection(queryParams.get('section') === 'marketplace' ? 'marketplace' : 'demands');
+  }, [queryParams]);
 
   const counts = useMemo(() => {
     const map: Record<FilterStatus, number> = {
@@ -90,14 +98,15 @@ export const OrdersMatchingPage: React.FC = () => {
     showToast(`Offer submitted (${qty} qtl @ ₹${price.toLocaleString('en-IN')}/qtl) for Buyer review`);
   };
 
+  const handleDispatch = () => {
+    if (selectedOrder) void dispatchBuyerDemand(selectedOrder.id);
+  };
+
   const handleConfirmDelivery = () => {
     if (!selectedOrder) return;
-    const ok = confirmOrderDeliveryOtp(selectedOrder.id, otpInput);
-    if (!ok) {
-      showToast('Please enter a valid 4-digit OTP');
-      return;
-    }
-    showToast('Delivery confirmed! Escrow payment released.');
+    void confirmOrderDeliveryOtp(selectedOrder.id, otpInput).then((confirmed) => {
+      if (confirmed) setOtpInput('');
+    });
   };
 
   const getStatusBadgeClasses = (status: OrderStatus) => {
@@ -176,7 +185,7 @@ export const OrdersMatchingPage: React.FC = () => {
               <p className="text-body-md text-light-on-surface-variant mt-0.5">
                 {currentRole === 'admin'
                   ? 'Review buyer demands, farmer offers, direct listing transactions, and delivery progress.'
-                  : 'Track partial farmer offers, escrow payments, and delivery confirmation.'}
+                  : 'Track farmer offers and order progress. Payments happen outside FarmConnect.'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
@@ -529,7 +538,7 @@ export const OrdersMatchingPage: React.FC = () => {
                         {selectedOrder.escrowStatus}
                       </p>
                       <p className="text-label-sm text-light-on-secondary-container/90">
-                        Released to farmers automatically after OTP delivery confirmation
+                        Payment processing is not available in FarmConnect.
                       </p>
                     </div>
                   </div>
@@ -716,60 +725,46 @@ export const OrdersMatchingPage: React.FC = () => {
                 {selectedOrder.smartMatches.length > 0 ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {selectedOrder.smartMatches.map((match) => (
-                      <div
-                        key={match.id}
-                        className="border border-light-outline-variant/60 rounded-md p-3.5 flex flex-col gap-2.5"
-                      >
+                      <div key={match.id} className="border border-light-outline-variant/60 rounded-md p-3.5 flex flex-col gap-2.5">
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <h4 className="font-headline text-title-md text-light-on-surface">
-                              {match.farmerName}
-                            </h4>
+                            <h4 className="font-headline text-title-md text-light-on-surface">{match.farmerName}</h4>
                             <p className="text-label-sm text-light-on-surface-variant">
-                              {match.village} • {match.distanceKm} km away
+                              {match.village}{String.fromCharCode(0x00b7)}{match.distanceKm !== undefined ? ` ${match.distanceKm} km away` : ' Active crop listing'}
                             </p>
                           </div>
-                          <span className="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm tabular-nums">
-                            {match.matchPercent}% Match
-                          </span>
+                          {match.matchPercent !== undefined && (
+                            <span className="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm tabular-nums">
+                              {match.matchPercent}% Match
+                            </span>
+                          )}
                         </div>
                         <div className="flex flex-wrap gap-1.5 text-label-sm">
-                          <span className="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface">
-                            {match.gradeLabel}
-                          </span>
+                          <span className="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface">{match.gradeLabel}</span>
                           <span className="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-primary font-semibold tabular-nums">
-                            ₹{match.pricePerQtl.toLocaleString('en-IN')}/qtl
+                            {String.fromCharCode(0x20b9)}{match.pricePerQtl.toLocaleString('en-IN')}/qtl
                           </span>
-                          <span className="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface">
-                            {match.rating}
-                          </span>
+                          <span className="px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface">{match.rating}</span>
                         </div>
                         <button
                           type="button"
-                          disabled={match.requested}
-                          onClick={() => {
-                            requestSmartMatch(selectedOrder.id, match.id);
-                            showToast(`Offer request sent to ${match.farmerName}`);
-                          }}
-                          className={`min-h-[48px] w-full rounded-md border border-light-primary text-light-primary text-label-md font-semibold cursor-pointer ${
-                            match.requested
-                              ? 'bg-light-secondary-container cursor-default'
-                              : 'hover:bg-light-secondary-container'
-                          }`}
+                          disabled={match.requested || !match.farmerId}
+                          onClick={() => { void requestSmartMatch(selectedOrder.id, match.id); }}
+                          className={`min-h-[48px] w-full rounded-md border border-light-primary text-light-primary text-label-md font-semibold cursor-pointer ${match.requested ? 'bg-light-secondary-container cursor-default' : 'hover:bg-light-secondary-container'}`}
                         >
-                          {match.requested ? 'Requested ✓' : 'Request Offer'}
+                          {match.requested ? 'Requested' : match.farmerId ? 'Request Offer' : 'Sample match'}
                         </button>
                       </div>
                     ))}
                   </div>
                 ) : (
                   <p className="text-body-md text-light-on-surface-variant">
-                    All required quantity for this order is already matched.
+                    No active listings currently match this crop. New matching listings will appear here.
                   </p>
                 )}
               </div>
 
-              {/* Delivery Timeline & OTP Delivery Confirmation */}
+              {/* Delivery timeline and provider readiness */}
               <div className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-[0_2px_8px_rgba(32,40,32,0.04)] flex flex-col gap-5">
                 <div>
                   <h3 className="font-headline text-title-lg text-light-on-surface">
@@ -792,35 +787,42 @@ export const OrdersMatchingPage: React.FC = () => {
                   ))}
                 </div>
 
-                {/* OTP Delivery Confirmation */}
-                <div className="bg-light-surface-container-low border border-light-outline-variant/60 rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <h4 className="font-headline text-title-md text-light-on-surface">
-                      OTP Delivery Confirmation
-                    </h4>
-                    <p className="text-body-md text-light-on-surface-variant">
-                      Enter the 4-digit delivery OTP shared at unloading to release escrow payment.
-                    </p>
+                {/* Delivery verification uses a buyer-issued code in development. */}
+                <div className="bg-light-surface-container-low border border-light-outline-variant/60 rounded-md p-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <h4 className="font-headline text-title-md text-light-on-surface">
+                        {selectedOrder.deliveredViaOtp ? 'Delivery confirmed' : 'Delivery confirmation'}
+                      </h4>
+                      <p className="text-body-md text-light-on-surface-variant">
+                        {selectedOrder.id.startsWith('dmd-')
+                          ? 'The buyer can request a one-time delivery code after dispatch. Payment remains outside FarmConnect.'
+                          : 'Sample orders cannot use live delivery confirmation.'}
+                      </p>
+                    </div>
+                    {selectedOrder.id.startsWith('dmd-') && !selectedOrder.deliveredViaOtp && (selectedOrder.status === 'filled' || selectedOrder.status === 'partly') && (
+                      <button type="button" onClick={handleDispatch} className="min-h-[44px] rounded-md bg-light-primary px-4 text-label-md font-semibold text-light-on-primary">
+                        Mark as dispatched
+                      </button>
+                    )}
+                    {selectedOrder.id.startsWith('dmd-') && selectedOrder.status === 'transit' && !selectedOrder.deliveredViaOtp && (
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={4}
+                          value={otpInput}
+                          onChange={(event) => setOtpInput(event.target.value.replace(/\D/g, '').slice(0, 4))}
+                          aria-label="4-digit delivery code"
+                          className="min-h-[44px] w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-center font-mono text-title-md tracking-widest text-light-on-surface"
+                        />
+                        <button type="button" onClick={handleConfirmDelivery} disabled={otpInput.length !== 4} className="min-h-[44px] rounded-md bg-light-primary px-4 text-label-md font-semibold text-light-on-primary disabled:opacity-50">
+                          Confirm delivery
+                        </button>
+                      </div>
+                    )}
                   </div>
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={4}
-                      value={otpInput}
-                      onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                      aria-label="4-digit delivery OTP"
-                      className="min-h-[48px] w-28 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-center font-mono text-title-lg tracking-widest text-light-on-surface focus:border-light-primary focus:outline-none"
-                    />
-                    <button
-                      type="button"
-                      disabled={selectedOrder.deliveredViaOtp}
-                      onClick={handleConfirmDelivery}
-                      className="min-h-[48px] px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-forest-green/90 disabled:opacity-75 text-label-md font-semibold cursor-pointer whitespace-nowrap"
-                    >
-                      {selectedOrder.deliveredViaOtp ? 'Delivered ✓' : 'Confirm Delivery'}
-                    </button>
-                  </div>
+                  <p className="mt-2 text-label-sm text-light-on-surface-variant">Payment processing is not configured; confirming delivery does not release funds.</p>
                 </div>
               </div>
             </section>

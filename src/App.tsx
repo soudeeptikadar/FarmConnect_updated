@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { MaterialIcon } from './components/MaterialIcon';
 import { FarmConnectProvider, useFarmConnect } from './context/FarmConnectContext';
 
@@ -12,11 +12,32 @@ const ProfileAccountPage = lazy(() => import('./pages/ProfileAccountPage').then(
 
 const AppRouter: React.FC = () => {
   const {
-    route, toastMessage, currentRole, isAuthenticated, navigate, profile,
+    route, queryParams, toastMessage, currentRole, isAuthenticated, isAccountHydrated, navigate, profile,
     isHindi, toggleLanguage, signOut, showToast,
   } = useFarmConnect();
 
+  const protectedRoute = route === '/farmer' || route === '/marketplace' || route === '/create' || route === '/orders' || route === '/profile';
+
+  useEffect(() => {
+    if (!isAuthenticated && protectedRoute) navigate('/login');
+    else if (isAuthenticated && currentRole === 'admin' && route === '/marketplace') {
+      navigate('/orders', { section: 'marketplace' });
+    } else if (isAuthenticated && currentRole !== 'farmer' && route === '/farmer') {
+      navigate(currentRole === 'buyer' ? '/marketplace' : '/orders');
+    } else if (isAuthenticated && currentRole === 'admin' && route === '/create') {
+      navigate('/orders');
+    }
+  }, [currentRole, isAuthenticated, navigate, protectedRoute, route]);
+
   const renderPage = () => {
+    if (protectedRoute && !isAuthenticated) return <LoginPage />;
+    if (protectedRoute && !isAccountHydrated) {
+      return (
+        <main className="min-h-screen grid place-items-center bg-light-background" aria-busy="true" aria-label="Loading account data">
+          <div className="h-10 w-10 rounded-full border-4 border-light-primary/20 border-t-light-primary animate-spin" />
+        </main>
+      );
+    }
     switch (route) {
       case '/login':
         return <LoginPage />;
@@ -72,9 +93,9 @@ const AppRouter: React.FC = () => {
                 <button
                   key={item.path}
                   type="button"
-                  aria-current={route === item.path ? 'page' : undefined}
+                  aria-current={route === item.path || (currentRole === 'admin' && item.label === 'Marketplace' && route === '/orders' && queryParams.get('section') === 'marketplace') ? 'page' : undefined}
                   onClick={() => navigate(item.path, item.tab ? { tab: item.tab } : undefined)}
-                  className={`min-h-[44px] whitespace-nowrap rounded-md px-3 text-label-md font-semibold transition-colors ${route === item.path ? 'bg-light-secondary-container text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface'}`}
+                  className={`min-h-[44px] whitespace-nowrap rounded-md px-3 text-label-md font-semibold transition-colors ${route === item.path || (currentRole === 'admin' && item.label === 'Marketplace' && route === '/orders' && queryParams.get('section') === 'marketplace') ? 'bg-light-secondary-container text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface'}`}
                 >
                   {item.label}
                 </button>
@@ -111,9 +132,9 @@ const AppRouter: React.FC = () => {
               <button
                 key={item.path}
                 type="button"
-                aria-current={route === item.path ? 'page' : undefined}
+                aria-current={route === item.path || (currentRole === 'admin' && item.label === 'Marketplace' && route === '/orders' && queryParams.get('section') === 'marketplace') ? 'page' : undefined}
                 onClick={() => navigate(item.path, item.tab ? { tab: item.tab } : undefined)}
-                className={`min-w-0 min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md px-1 transition-colors ${route === item.path ? 'bg-light-secondary-container text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low'}`}
+                className={`min-w-0 min-h-[52px] flex flex-col items-center justify-center gap-0.5 rounded-md px-1 transition-colors ${route === item.path || (currentRole === 'admin' && item.label === 'Marketplace' && route === '/orders' && queryParams.get('section') === 'marketplace') ? 'bg-light-secondary-container text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low'}`}
               >
                 <MaterialIcon name={item.icon} className="text-[21px]" />
                 <span className="w-full truncate text-center text-[10px] font-semibold leading-3">{item.label}</span>

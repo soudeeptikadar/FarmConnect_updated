@@ -37,6 +37,7 @@ Copy-Item .env.example .env
 ```
 
 Set `SECRET_KEY` in `.env` to a long, random value. Keep `.env` private and never commit it.
+Keep `OTP_DEV_MODE=true` only for local development. Set it to `false` in any deployed environment and configure a real SMS provider before enabling public sign-in. `ADMIN_PHONES` is a comma-separated list of 10-digit phone numbers that may use the admin role; leave it empty unless you are provisioning an administrator.
 
 ### Run the app
 
@@ -66,6 +67,7 @@ The backend reads settings from `.env`:
 | `SECRET_KEY` | Secret used to sign login tokens; replace the example value. |
 | `OTP_DEV_MODE` | Enables the development OTP flow when set to `true`. |
 | `DEV_OTP` | Development OTP code; defaults to `4829`. |
+| `ADMIN_PHONES` | Comma-separated phone numbers allowed to create or sign in to admin accounts. |
 | `TOKEN_TTL_SECONDS` | Login session lifetime in seconds. |
 | `DATABASE_PATH` | SQLite database file path. |
 | `FRONTEND_ORIGIN` | Frontend origin allowed by the API. |

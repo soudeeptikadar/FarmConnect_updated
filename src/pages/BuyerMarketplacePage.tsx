@@ -5,10 +5,18 @@ import { useFarmConnect } from '../context/FarmConnectContext';
 import { APPROVED_CROPS } from '../data/mockData';
 import { CropListing, CropName } from '../types/farmconnect';
 
+function deliveryDateFromToday(days = 7): string {
+  const date = new Date();
+  date.setHours(12, 0, 0, 0);
+  date.setDate(date.getDate() + days);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
 export const BuyerMarketplacePage: React.FC = () => {
   const {
     navigate, isHindi, toggleLanguage, listings, postDemandOrder, submitBuyerListingOffer,
     profile, updateProfile, isAuthenticated, currentRole, isAccountHydrated, showToast,
+    orders, requestBuyerDeliveryCode,
   } =
     useFarmConnect();
 
@@ -29,9 +37,19 @@ export const BuyerMarketplacePage: React.FC = () => {
   const [demandQty, setDemandQty] = useState('100');
   const [demandPrice, setDemandPrice] = useState('2550');
   const [demandCity, setDemandCity] = useState('Pune, MH');
+  const [demandDeadline, setDemandDeadline] = useState(() => deliveryDateFromToday());
   const [buyerLocation, setBuyerLocation] = useState(profile.deliveryLocations);
   const [buyerPincode, setBuyerPincode] = useState(profile.pincode);
   const [locationDialogOpen, setLocationDialogOpen] = useState(false);
+  const [deliveryCodes, setDeliveryCodes] = useState<Record<string, string>>({});
+  const [requestingCodeFor, setRequestingCodeFor] = useState<string | null>(null);
+
+  const handleRequestDeliveryCode = async (orderId: string) => {
+    setRequestingCodeFor(orderId);
+    const code = await requestBuyerDeliveryCode(orderId);
+    if (code) setDeliveryCodes((current) => ({ ...current, [orderId]: code }));
+    setRequestingCodeFor(null);
+  };
 
   useEffect(() => {
     setBuyerLocation(profile.deliveryLocations);
@@ -128,6 +146,7 @@ export const BuyerMarketplacePage: React.FC = () => {
       quantityQtl: qty,
       pricePerQtl: price,
       deliveryCity: demandCity.trim() || 'Pune, MH',
+      deliveryDeadline: demandDeadline,
     });
     if (!published) return;
     setDemandModalOpen(false);
@@ -214,6 +233,44 @@ export const BuyerMarketplacePage: React.FC = () => {
               Change location
             </button>
           </div>
+        )}
+
+        {isAuthenticated && currentRole === 'buyer' && (
+          <section aria-labelledby="buyer-orders-title" className="rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest p-4 md:p-5">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <div>
+                <h2 id="buyer-orders-title" className="font-headline text-title-lg text-light-on-surface">My buyer demands</h2>
+                <p className="text-body-sm text-light-on-surface-variant">Track farmer offers and delivery for your posted demands.</p>
+              </div>
+              <span className="text-label-md text-light-on-surface-variant">{orders.length} total</span>
+            </div>
+            {orders.length === 0 ? (
+              <p className="rounded-md bg-light-surface-container-low p-4 text-body-md text-light-on-surface-variant">You have not posted a demand yet.</p>
+            ) : (
+              <div className="grid gap-3 md:grid-cols-2">
+                {orders.map((order) => (
+                  <article key={order.id} className="rounded-md border border-light-outline-variant/60 p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="text-title-md font-semibold text-light-on-surface">{order.crop}</h3>
+                        <p className="mt-1 text-body-sm text-light-on-surface-variant">{order.demandQtl} qtl requested · {order.deliveryCity}</p>
+                        {order.etaLabel && <p className="mt-1 text-body-sm text-light-on-surface-variant">{order.etaLabel}</p>}
+                      </div>
+                      <span className="rounded-full bg-light-secondary-container px-2.5 py-1 text-label-sm font-semibold text-light-primary">{order.statusLabel}</span>
+                    </div>
+                    {order.status === 'transit' && (
+                      <div className="mt-3 border-t border-light-outline-variant/50 pt-3">
+                        <button type="button" disabled={requestingCodeFor === order.id} onClick={() => void handleRequestDeliveryCode(order.id)} className="min-h-[44px] rounded-md bg-light-primary px-4 text-label-md font-semibold text-light-on-primary disabled:opacity-60">
+                          {requestingCodeFor === order.id ? 'Requesting…' : 'Get delivery code'}
+                        </button>
+                        {deliveryCodes[order.id] && <p className="mt-2 text-body-md font-semibold text-light-on-surface">Development delivery code: <span className="font-mono tracking-widest">{deliveryCodes[order.id]}</span><span className="block text-body-sm font-normal text-light-on-surface-variant">Share this code with the administrator when the order arrives. It expires in 15 minutes.</span></p>}
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
         )}
 
         {/* Clean Search Hero Strip */}
@@ -340,7 +397,7 @@ export const BuyerMarketplacePage: React.FC = () => {
                 {isHindi ? 'उपलब्ध कृषि उपज' : 'Available Farm Produce'}
               </h2>
               <p className="text-body-md text-light-on-surface-variant">
-                Verified farmers with direct below-mandi pricing
+                Browse farmer listings and compare prices with available mandi benchmarks.
               </p>
             </div>
             {hasFilters && (
@@ -564,6 +621,17 @@ export const BuyerMarketplacePage: React.FC = () => {
                   type="text"
                   value={demandCity}
                   onChange={(e) => setDemandCity(e.target.value)}
+                  required
+                  className="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md text-light-on-surface"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-label-md text-light-on-surface">Delivery deadline</span>
+                <input
+                  type="date"
+                  min={deliveryDateFromToday(0)}
+                  value={demandDeadline}
+                  onChange={(event) => setDemandDeadline(event.target.value)}
                   required
                   className="min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 text-body-md text-light-on-surface"
                 />

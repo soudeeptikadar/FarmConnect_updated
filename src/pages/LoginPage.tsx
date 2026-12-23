@@ -64,8 +64,8 @@ export const LoginPage: React.FC = () => {
   const [fullName, setFullName] = useState(queryParams.get('name') ?? '');
   const [orgLoc, setOrgLoc] = useState(queryParams.get('location') ?? '');
   const [pincode, setPincode] = useState('');
-  const [mobile, setMobile] = useState('9826044120');
-  const [otp, setOtp] = useState('4829');
+  const [mobile, setMobile] = useState('');
+  const [otp, setOtp] = useState('');
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -160,11 +160,15 @@ export const LoginPage: React.FC = () => {
           phone: cleanMobile,
           otp: cleanOtp,
           role: selectedRole,
+          mode: authMode,
           full_name: authMode === 'register' ? fullName.trim() : '',
           org_location: authMode === 'register' ? orgLoc.trim() : '',
           pincode: authMode === 'register' ? pincode.trim() : '',
         }),
       });
+      const authenticatedRole = response.user.role;
+      const authenticatedConfig = ROLE_CONFIG[authenticatedRole];
+      authenticate(response.accessToken, authenticatedRole);
       if (authMode === 'register') {
         updateProfile({
           ...(fullName.trim() ? { fullName: fullName.trim() } : {}),
@@ -176,6 +180,9 @@ export const LoginPage: React.FC = () => {
           ...(selectedRole === 'buyer' && orgLoc.trim()
             ? { businessName: orgLoc.trim(), deliveryLocations: orgLoc.trim() }
             : {}),
+          upiId: '',
+          bankLabel: '',
+          devices: [],
         });
       } else {
         updateProfile({
@@ -183,9 +190,8 @@ export const LoginPage: React.FC = () => {
           ...(response.user.fullName ? { fullName: response.user.fullName } : {}),
         });
       }
-      authenticate(response.accessToken, selectedRole);
-      showToast(cfg.redirectMsg);
-      window.setTimeout(() => navigate(cfg.dest), 350);
+      showToast(authenticatedConfig.redirectMsg);
+      window.setTimeout(() => navigate(authenticatedConfig.dest), 350);
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'Could not sign in.');
     } finally {

@@ -51,13 +51,7 @@ export const LandingPage: React.FC = () => {
             >
               {isHindi ? 'होम' : 'Home'}
             </button>
-            <button
-              type="button"
-              onClick={() => navigate('/marketplace')}
-              className="text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              {isHindi ? 'बाज़ार' : 'Marketplace'}
-            </button>
+
             <button
               type="button"
               onClick={() => scrollToSection('how-it-works')}
@@ -118,16 +112,7 @@ export const LandingPage: React.FC = () => {
               >
                 {isHindi ? 'होम' : 'Home'}
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigate('/marketplace');
-                }}
-                className="min-h-[44px] px-3 rounded-md text-light-on-surface hover:bg-light-surface-container-low text-label-lg flex items-center text-left cursor-pointer"
-              >
-                {isHindi ? 'बाज़ार' : 'Marketplace'}
-              </button>
+
               <button
                 type="button"
                 onClick={() => scrollToSection('how-it-works')}
@@ -170,8 +155,8 @@ export const LandingPage: React.FC = () => {
 
               <p className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
                 {isHindi
-                  ? 'FarmConnect भारतीय किसानों को सीधे खरीदारों, खुदरा विक्रेताओं और थोक व्यापारियों से जोड़ता है—बिचौलियों के बिना पारदर्शी मंडी दाम और तेज़ भुगतान के लिए।'
-                  : 'FarmConnect connects Indian farmers directly with households, retailers, restaurants, and bulk buyers—eliminating middlemen for transparent mandi-beating prices and faster payouts.'}
+                  ? 'फसल लिस्टिंग देखें, प्रस्ताव भेजें और थोक मांग पोस्ट करें।'
+                  : 'Browse crop listings, send offers, and post bulk buyer demand.'}
               </p>
 
               {/* Role-Based Dual CTA Buttons */}
@@ -195,27 +180,19 @@ export const LandingPage: React.FC = () => {
                 </button>
               </div>
 
-              {/* Quick Trust Strip */}
+              {/* Marketplace facts without unverified scale claims */}
               <div className="grid grid-cols-3 gap-3 pt-2 border-t border-light-outline-variant/60">
                 <div>
-                  <p className="font-headline text-title-lg text-light-primary tabular-nums">
-                    14,200+
-                  </p>
-                  <p className="text-label-sm text-light-on-surface-variant">
-                    {isHindi ? 'सत्यापित किसान' : 'Verified Farmers'}
-                  </p>
+                  <p className="font-headline text-title-lg text-light-primary">Marketplace</p>
+                  <p className="text-label-sm text-light-on-surface-variant">Farmer crop listings</p>
                 </div>
                 <div>
-                  <p className="font-headline text-title-lg text-light-primary tabular-nums">+14%</p>
-                  <p className="text-label-sm text-light-on-surface-variant">
-                    {isHindi ? 'मंडी से बेहतर दर' : 'Above Mandi Rate'}
-                  </p>
+                  <p className="font-headline text-title-lg text-light-primary">Price data</p>
+                  <p className="text-label-sm text-light-on-surface-variant">Compare mandi benchmarks</p>
                 </div>
                 <div>
-                  <p className="font-headline text-title-lg text-light-primary tabular-nums">₹0</p>
-                  <p className="text-label-sm text-light-on-surface-variant">
-                    {isHindi ? 'दलाली शुल्क' : 'Brokerage Fee'}
-                  </p>
+                  <p className="font-headline text-title-lg text-light-primary">Direct</p>
+                  <p className="text-label-sm text-light-on-surface-variant">Buyer to farmer offers</p>
                 </div>
               </div>
             </div>
@@ -243,7 +220,7 @@ export const LandingPage: React.FC = () => {
                         {isHindi ? 'आज का सीधा मिलान' : "Today's Direct Match"}
                       </p>
                       <p className="text-body-md text-light-on-surface-variant">
-                        Indore • Nashik • Karnal Mandis live
+                        Mandi benchmark examples
                       </p>
                     </div>
                   </div>
@@ -252,7 +229,7 @@ export const LandingPage: React.FC = () => {
                     className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0"
                   >
                     <MaterialIcon name="verified" className="text-[14px]" />
-                    <span className="text-label-sm">{isHindi ? 'लाइव दरें' : 'Live Rates'}</span>
+                    <span className="text-label-sm">Sample Rates</span>
                   </span>
                 </div>
               </div>
@@ -393,7 +370,7 @@ export const LandingPage: React.FC = () => {
                   Match &amp; fulfill partial orders
                 </h3>
                 <p className="text-body-md text-light-on-surface-variant">
-                  Get matched with verified buyers nearby or submit partial offers for bulk
+                  Review buyer demand and submit partial offers for bulk
                   restaurant and retailer demand orders.
                 </p>
               </div>
@@ -403,11 +380,10 @@ export const LandingPage: React.FC = () => {
                   <MaterialIcon name="account_balance_wallet" className="text-[24px]" />
                 </span>
                 <h3 className="font-headline text-title-lg text-light-on-surface">
-                  Track pickup &amp; get direct payout
+                  Track order progress
                 </h3>
                 <p className="text-body-md text-light-on-surface-variant">
-                  Follow every delivery milestone on your phone and receive guaranteed UPI or bank
-                  transfers with zero commission cuts.
+                  Review order and delivery updates. Payments and payout settlement happen outside FarmConnect.
                 </p>
               </div>
             </div>
@@ -447,8 +423,7 @@ export const LandingPage: React.FC = () => {
                   Reliable farm-to-door delivery
                 </h3>
                 <p className="text-body-md text-light-on-surface-variant">
-                  Accept verified farmer offers, track dispatch from the mandi or farm gate, and
-                  release escrow payment on quality confirmation.
+                  Review farmer offers and follow order updates. Delivery confirmation and payment settlement are not configured.
                 </p>
               </div>
             </div>
@@ -472,9 +447,9 @@ export const LandingPage: React.FC = () => {
                 <div className="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/50 flex items-start gap-3">
                   <MaterialIcon name="verified_user" className="text-light-primary text-[22px] mt-0.5 shrink-0" />
                   <div>
-                    <h3 className="text-title-md text-light-on-surface">Verified Profiles</h3>
+                    <h3 className="text-title-md text-light-on-surface">Phone Sign-in</h3>
                     <p className="text-body-md text-light-on-surface-variant">
-                      Mobile OTP &amp; KYC verified farmers and business buyers.
+                      Accounts use phone sign-in. Independent KYC verification is not provided.
                     </p>
                   </div>
                 </div>
@@ -490,18 +465,18 @@ export const LandingPage: React.FC = () => {
                 <div className="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/50 flex items-start gap-3">
                   <MaterialIcon name="payments" className="text-light-primary text-[22px] mt-0.5 shrink-0" />
                   <div>
-                    <h3 className="text-title-md text-light-on-surface">Protected UPI Payouts</h3>
+                    <h3 className="text-title-md text-light-on-surface">Payment Tracking</h3>
                     <p className="text-body-md text-light-on-surface-variant">
-                      Transparent payment milestones with instant settlement.
+                      Payment provider integration is not configured. FarmConnect does not hold or transfer funds.
                     </p>
                   </div>
                 </div>
                 <div className="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/50 flex items-start gap-3">
                   <MaterialIcon name="support_agent" className="text-light-primary text-[22px] mt-0.5 shrink-0" />
                   <div>
-                    <h3 className="text-title-md text-light-on-surface">Dispute &amp; Quality Support</h3>
+                    <h3 className="text-title-md text-light-on-surface">Order and Delivery Records</h3>
                     <p className="text-body-md text-light-on-surface-variant">
-                      Dedicated resolution desk for fair grading and delivery.
+                      Review offer decisions and delivery updates. Dispute case handling is not configured.
                     </p>
                   </div>
                 </div>

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import base64
+from datetime import date
 import json
 import os
 import re
@@ -28,7 +29,7 @@ DB_PATH = Path(os.getenv("DATABASE_PATH", str(ROOT / "farmconnect.db")))
 if not DB_PATH.is_absolute():
     DB_PATH = ROOT.parent / DB_PATH
 SECRET_KEY = os.getenv("SECRET_KEY", "")
-OTP_DEV_MODE = os.getenv("OTP_DEV_MODE", "true").lower() == "true"
+OTP_DEV_MODE = os.getenv("OTP_DEV_MODE", "false").lower() == "true"
 DEV_OTP = os.getenv("DEV_OTP", "4829")
 TOKEN_TTL_SECONDS = int(os.getenv("TOKEN_TTL_SECONDS", "604800"))
 AGMARKNET_API_KEY = os.getenv("AGMARKNET_API_KEY", "").strip()
@@ -109,6 +110,21 @@ def init_db() -> None:
                 updated_at INTEGER NOT NULL,
                 PRIMARY KEY(demand_id, farmer_id)
             );
+            CREATE TABLE IF NOT EXISTS match_requests (
+                demand_id TEXT NOT NULL REFERENCES buyer_demands(id) ON DELETE CASCADE,
+                farmer_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                requested_by TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                created_at INTEGER NOT NULL,
+                PRIMARY KEY(demand_id, farmer_id)
+            );
+            CREATE TABLE IF NOT EXISTS delivery_codes (
+                demand_id TEXT PRIMARY KEY REFERENCES buyer_demands(id) ON DELETE CASCADE,
+                code_hash TEXT NOT NULL,
+                expires_at INTEGER NOT NULL,
+                attempts INTEGER NOT NULL DEFAULT 0,
+                used_at INTEGER,
+                created_at INTEGER NOT NULL
+            );
             CREATE INDEX IF NOT EXISTS idx_buyer_demands_created ON buyer_demands(created_at DESC);
             """
         )
@@ -137,6 +153,7 @@ class VerifyRequest(BaseModel):
     phone: str = Field(min_length=10, max_length=16)
     otp: str = Field(pattern=r"^\d{4,8}$")
     role: str = Field(pattern=r"^(farmer|buyer|admin)$")
+    mode: str = Field(default="signin", pattern=r"^(signin|register)$")
     full_name: str = Field(default="", max_length=120)
     org_location: str = Field(default="", max_length=180)
     pincode: str = Field(default="", pattern=r"^$|^\d{6}$")
@@ -170,6 +187,7 @@ class BuyerDemandRequest(BaseModel):
     city: str = Field(min_length=1, max_length=180)
     price_per_qtl: float = Field(gt=0, le=100000000)
     pickup_timing: str = Field(default="Pickup in 3 Days", max_length=80)
+    delivery_deadline: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
 
 
 class BuyerDemandResponseRequest(BaseModel):
@@ -210,6 +228,13 @@ def normalize_phone(value: str) -> str:
     if len(digits) != 10:
         raise HTTPException(status_code=422, detail="Enter a valid 10-digit mobile number")
     return digits
+
+
+ADMIN_PHONES = {
+    re.sub(r"\D", "", value)[-10:]
+    for value in os.getenv("ADMIN_PHONES", "").split(",")
+    if len(re.sub(r"\D", "", value)) >= 10
+}
 
 
 def make_token(user_id: str, role: str) -> str:
@@ -342,6 +367,12 @@ def update_listing_offer(offer_id: str, body: ListingOfferStatusRequest, user: d
 def create_buyer_demand(body: BuyerDemandRequest, user: dict[str, str] = Depends(require_user)) -> dict[str, Any]:
     if user["role"] != "buyer":
         raise HTTPException(status_code=403, detail="Sign in as a buyer to post crop demand")
+    if body.delivery_deadline:
+        try:
+            if date.fromisoformat(body.delivery_deadline) < date.today():
+                raise HTTPException(status_code=422, detail="Delivery deadline must be today or later")
+        except ValueError:
+            raise HTTPException(status_code=422, detail="Enter a valid delivery deadline") from None
     demand_id = f"dmd-{secrets.token_hex(12)}"
     created_at = int(time.time() * 1000)
     demand = {
@@ -352,6 +383,7 @@ def create_buyer_demand(body: BuyerDemandRequest, user: dict[str, str] = Depends
         "city": body.city,
         "pricePerQtl": body.price_per_qtl,
         "pickupTiming": body.pickup_timing,
+        "deliveryDeadline": body.delivery_deadline,
         "status": "open",
         "createdAt": created_at,
     }
@@ -386,25 +418,161 @@ def get_buyer_demands(user: dict[str, str] = Depends(require_user)) -> list[dict
                     "ORDER BY r.updated_at DESC", (row["id"],)
                 ).fetchall()
                 demand["offers"] = [json.loads(offer["response_json"]) | {"farmerId": offer["farmer_id"]} for offer in offer_rows]
+                request_rows = db.execute(
+                    "SELECT farmer_id FROM match_requests WHERE demand_id = ?", (row["id"],)
+                ).fetchall()
+                demand["matchRequests"] = [request["farmer_id"] for request in request_rows]
                 demands.append(demand)
         return demands
     if user["role"] != "farmer":
         raise HTTPException(status_code=403, detail="Sign in as a buyer, farmer, or admin to view demands")
     with database() as db:
         rows = db.execute(
-            "SELECT d.demand_json, "
+            "SELECT d.id, d.demand_json, "
             "CASE WHEN r.status = 'sent' AND json_extract(r.response_json, '$.quantityQtl') IS NULL "
-            "THEN 'open' ELSE COALESCE(r.status, 'open') END AS farmer_status "
+            "THEN 'open' ELSE COALESCE(r.status, 'open') END AS farmer_status, "
+            "EXISTS(SELECT 1 FROM match_requests m WHERE m.demand_id = d.id AND m.farmer_id = ?) AS match_requested "
             "FROM buyer_demands d LEFT JOIN demand_responses r "
             "ON r.demand_id = d.id AND r.farmer_id = ? ORDER BY d.created_at DESC",
-            (user["id"],),
+            (user["id"], user["id"]),
         ).fetchall()
     demands: list[dict[str, Any]] = []
     for row in rows:
         demand = json.loads(row["demand_json"])
         demand["status"] = row["farmer_status"]
+        demand["matchRequested"] = bool(row["match_requested"])
         demands.append(demand)
     return demands
+
+
+class MatchRequestBody(BaseModel):
+    farmer_id: str = Field(min_length=1, max_length=120)
+
+
+@app.post("/api/buyer-demands/{demand_id}/match-requests")
+def request_demand_match(
+    demand_id: str,
+    body: MatchRequestBody,
+    user: dict[str, str] = Depends(require_user),
+) -> dict[str, str]:
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Only an administrator can send a match request")
+    with database() as db:
+        demand_row = db.execute("SELECT demand_json FROM buyer_demands WHERE id = ?", (demand_id,)).fetchone()
+        farmer = db.execute("SELECT id, role FROM users WHERE id = ?", (body.farmer_id,)).fetchone()
+        if not demand_row:
+            raise HTTPException(status_code=404, detail="Buyer demand not found")
+        if not farmer or farmer["role"] != "farmer":
+            raise HTTPException(status_code=404, detail="Farmer account not found")
+        demand = json.loads(demand_row["demand_json"])
+        listing_rows = db.execute(
+            "SELECT listing_json FROM marketplace_listings WHERE farmer_id = ?", (body.farmer_id,)
+        ).fetchall()
+        if not any(json.loads(row["listing_json"]).get("crop") == demand.get("crop") for row in listing_rows):
+            raise HTTPException(status_code=422, detail="This farmer has no active listing for the requested crop")
+        db.execute(
+            "INSERT INTO match_requests(demand_id, farmer_id, requested_by, created_at) VALUES(?, ?, ?, ?) "
+            "ON CONFLICT(demand_id, farmer_id) DO NOTHING",
+            (demand_id, body.farmer_id, user["id"], int(time.time() * 1000)),
+        )
+    return {"demandId": demand_id, "farmerId": body.farmer_id, "status": "requested"}
+
+
+@app.post("/api/buyer-demands/{demand_id}/dispatch")
+def dispatch_buyer_demand(demand_id: str, user: dict[str, str] = Depends(require_user)) -> dict[str, str]:
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Only an administrator can dispatch an order")
+    with database() as db:
+        row = db.execute("SELECT demand_json FROM buyer_demands WHERE id = ?", (demand_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Buyer demand not found")
+        demand = json.loads(row["demand_json"])
+        approved_rows = db.execute(
+            "SELECT response_json FROM demand_responses WHERE demand_id = ? AND status = 'sent'",
+            (demand_id,),
+        ).fetchall()
+        approved_qtl = sum(
+            float(offer.get("quantityQtl") or 0)
+            for offer in (json.loads(item["response_json"]) for item in approved_rows)
+            if offer.get("status") == "approved"
+        )
+        if approved_qtl <= 0:
+            raise HTTPException(status_code=409, detail="Approve at least one farmer offer before dispatch")
+        demand["status"] = "transit"
+        demand["dispatchedAt"] = int(time.time() * 1000)
+        db.execute(
+            "UPDATE buyer_demands SET demand_json = ? WHERE id = ?",
+            (json.dumps(demand, ensure_ascii=False), demand_id),
+        )
+    return {"id": demand_id, "status": "transit"}
+
+
+@app.post("/api/buyer-demands/{demand_id}/delivery-code")
+def issue_delivery_code(demand_id: str, user: dict[str, str] = Depends(require_user)) -> dict[str, Any]:
+    if user["role"] != "buyer":
+        raise HTTPException(status_code=403, detail="Only the buyer can request the delivery code")
+    if not OTP_DEV_MODE:
+        raise HTTPException(status_code=503, detail="Delivery code SMS is not configured")
+    now = int(time.time())
+    code = f"{secrets.randbelow(10000):04d}"
+    code_hash = hashlib.sha256(f"{demand_id}:{code}:{SECRET_KEY}".encode()).hexdigest()
+    with database() as db:
+        row = db.execute("SELECT buyer_id, demand_json FROM buyer_demands WHERE id = ?", (demand_id,)).fetchone()
+        if not row or row["buyer_id"] != user["id"]:
+            raise HTTPException(status_code=404, detail="Order not found for this buyer")
+        demand = json.loads(row["demand_json"])
+        if demand.get("status") != "transit":
+            raise HTTPException(status_code=409, detail="The delivery code is available after dispatch")
+        db.execute(
+            "INSERT INTO delivery_codes(demand_id, code_hash, expires_at, attempts, used_at, created_at) "
+            "VALUES(?, ?, ?, 0, NULL, ?) ON CONFLICT(demand_id) DO UPDATE SET "
+            "code_hash=excluded.code_hash, expires_at=excluded.expires_at, attempts=0, used_at=NULL, created_at=excluded.created_at",
+            (demand_id, code_hash, now + 900, now),
+        )
+    return {"id": demand_id, "deliveryCode": code, "expiresInSeconds": 900}
+
+
+class DeliveryConfirmationRequest(BaseModel):
+    code: str = Field(pattern=r"^\d{4}$")
+
+
+@app.post("/api/buyer-demands/{demand_id}/confirm-delivery")
+def confirm_buyer_demand_delivery(
+    demand_id: str,
+    body: DeliveryConfirmationRequest,
+    user: dict[str, str] = Depends(require_user),
+) -> dict[str, str]:
+    if user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Only an administrator can confirm delivery")
+    error: tuple[int, str] | None = None
+    with database() as db:
+        code_row = db.execute("SELECT code_hash, expires_at, attempts, used_at FROM delivery_codes WHERE demand_id = ?", (demand_id,)).fetchone()
+        demand_row = db.execute("SELECT demand_json FROM buyer_demands WHERE id = ?", (demand_id,)).fetchone()
+        if not demand_row:
+            raise HTTPException(status_code=404, detail="Buyer demand not found")
+        if not code_row or code_row["used_at"] is not None or int(code_row["expires_at"]) < int(time.time()):
+            error = (400, "Delivery code is missing, expired, or already used")
+        elif int(code_row["attempts"]) >= 5:
+            error = (429, "Too many incorrect delivery code attempts")
+        else:
+            expected = hashlib.sha256(f"{demand_id}:{body.code}:{SECRET_KEY}".encode()).hexdigest()
+            if not hmac.compare_digest(str(code_row["code_hash"]), expected):
+                db.execute("UPDATE delivery_codes SET attempts = attempts + 1 WHERE demand_id = ?", (demand_id,))
+                error = (400, "Incorrect delivery code")
+            else:
+                demand = json.loads(demand_row["demand_json"])
+                if demand.get("status") != "transit":
+                    error = (409, "Only dispatched orders can be marked delivered")
+                else:
+                    demand["status"] = "completed"
+                    demand["deliveredViaOtp"] = True
+                    demand["deliveredAt"] = int(time.time() * 1000)
+                    demand["escrowStatus"] = "Payment integration not configured"
+                    db.execute("UPDATE buyer_demands SET demand_json = ? WHERE id = ?", (json.dumps(demand, ensure_ascii=False), demand_id))
+                    db.execute("UPDATE delivery_codes SET used_at = ? WHERE demand_id = ?", (int(time.time()), demand_id))
+    if error:
+        raise HTTPException(status_code=error[0], detail=error[1])
+    return {"id": demand_id, "status": "completed", "paymentStatus": "not_configured"}
 
 
 @app.patch("/api/buyer-demands/{demand_id}")
@@ -620,17 +788,33 @@ def verify_otp(body: VerifyRequest) -> dict[str, Any]:
             otp_error = (400, "Incorrect OTP")
         else:
             user = db.execute("SELECT id, phone, role, full_name FROM users WHERE phone = ?", (phone,)).fetchone()
-            if user:
+            if user and body.mode == "register":
+                otp_error = (409, "This phone number already has an account. Sign in instead.")
+            elif user:
                 user_id = user["id"]
                 full_name = body.full_name.strip() or user["full_name"]
-                db.execute("UPDATE users SET role = ?, full_name = ? WHERE id = ?", (role, full_name, user_id))
+                if phone in ADMIN_PHONES:
+                    role = "admin"
+                elif user["role"] != role:
+                    otp_error = (403, "This phone number is already registered with a different account type.")
+                else:
+                    role = user["role"]
+                if not otp_error:
+                    db.execute("UPDATE users SET role = ?, full_name = ? WHERE id = ?", (role, full_name, user_id))
+            elif body.mode != "register":
+                otp_error = (404, "No account was found for this phone number. Register first.")
             else:
-                user_id = secrets.token_hex(16)
-                full_name = body.full_name.strip()
-                db.execute(
-                    "INSERT INTO users(id, phone, role, full_name, created_at) VALUES(?, ?, ?, ?, ?)",
-                    (user_id, phone, role, full_name, int(time.time())),
-                )
+                if role == "admin" and phone not in ADMIN_PHONES:
+                    otp_error = (403, "Admin accounts must be provisioned by FarmConnect.")
+                elif phone in ADMIN_PHONES:
+                    role = "admin"
+                if not otp_error:
+                    user_id = secrets.token_hex(16)
+                    full_name = body.full_name.strip()
+                    db.execute(
+                        "INSERT INTO users(id, phone, role, full_name, created_at) VALUES(?, ?, ?, ?, ?)",
+                        (user_id, phone, role, full_name, int(time.time())),
+                    )
             db.execute("DELETE FROM otp_codes WHERE phone = ?", (phone,))
     if otp_error:
         raise HTTPException(status_code=otp_error[0], detail=otp_error[1])

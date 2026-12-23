@@ -25,6 +25,7 @@ export type QualityGrade = 'Grade A+' | 'Grade A' | 'Grade B' | 'Grade C';
 
 export interface CropListing {
   id: string;
+  farmerId?: string;
   crop: CropName;
   farmerName: string;
   location: string;
@@ -49,7 +50,11 @@ export interface BuyerRequest {
   city: string;
   pricePerQtl: number;
   pickupTiming: string;
-  status: 'open' | 'sent' | 'skipped';
+  status: 'open' | 'sent' | 'skipped' | 'transit' | 'completed';
+  deliveryDeadline?: string;
+  matchRequested?: boolean;
+  matchRequests?: string[];
+  deliveredViaOtp?: boolean;
 }
 
 export interface DemandOffer {
@@ -93,10 +98,12 @@ export interface FarmerOffer {
 
 export interface SmartMatch {
   id: string;
+  farmerId?: string;
+  listingId?: string;
   farmerName: string;
   village: string;
-  distanceKm: number;
-  matchPercent: number;
+  distanceKm?: number;
+  matchPercent?: number;
   gradeLabel: string;
   pricePerQtl: number;
   rating: string;

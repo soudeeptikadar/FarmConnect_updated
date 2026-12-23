@@ -42,6 +42,7 @@ interface NewDemandInput {
   deliveryCity: string;
   gradeLabel?: string;
   buyerName?: string;
+  deliveryDeadline?: string;
 }
 
 interface FarmConnectContextValue {
@@ -72,8 +73,10 @@ interface FarmConnectContextValue {
   postDemandOrder: (input: NewDemandInput) => Promise<boolean>;
   updateOfferStatus: (orderId: string, offerId: string, status: 'approved' | 'rejected') => void;
   submitFarmerOfferToOrder: (orderId: string, quantityQtl: number, pricePerQtl: number) => void;
-  requestSmartMatch: (orderId: string, matchId: string) => void;
-  confirmOrderDeliveryOtp: (orderId: string, otp: string) => boolean;
+  requestSmartMatch: (orderId: string, matchId: string) => Promise<void>;
+  dispatchBuyerDemand: (orderId: string) => Promise<void>;
+  requestBuyerDeliveryCode: (orderId: string) => Promise<string | null>;
+  confirmOrderDeliveryOtp: (orderId: string, code: string) => Promise<boolean>;
   profile: UserProfile;
   updateProfile: (patch: Partial<UserProfile>) => void;
   revokeDevice: (deviceId: string) => void;
@@ -120,6 +123,37 @@ function loadPersistedState(): Partial<PersistedState> {
   } catch {
     return {};
   }
+}
+
+function getDemandMatches(
+  demand: Pick<BuyerRequest, 'crop' | 'quantityQtl' | 'pricePerQtl'>,
+  listings: CropListing[],
+  requestedFarmerIds: string[] = []
+): DemandOrder['smartMatches'] {
+  return listings
+    .filter((listing): listing is CropListing & { farmerId: string } =>
+      listing.crop === demand.crop && Boolean(listing.farmerId) && listing.quantityQtl > 0
+    )
+    .map((listing) => {
+      const quantityFit = Math.min(100, (listing.quantityQtl / demand.quantityQtl) * 100);
+      const priceFit = listing.pricePerQtl <= demand.pricePerQtl
+        ? 100
+        : Math.max(0, 100 - ((listing.pricePerQtl - demand.pricePerQtl) / demand.pricePerQtl) * 100);
+      return {
+        id: listing.id,
+        farmerId: listing.farmerId,
+        listingId: listing.id,
+        farmerName: listing.farmerName,
+        village: listing.location,
+        matchPercent: Math.round((quantityFit + priceFit) / 2),
+        gradeLabel: listing.grade,
+        pricePerQtl: listing.pricePerQtl,
+        rating: listing.ratingText,
+        requested: requestedFarmerIds.includes(listing.farmerId),
+      };
+    })
+    .sort((a, b) => (b.matchPercent ?? 0) - (a.matchPercent ?? 0))
+    .slice(0, 4);
 }
 
 const FarmConnectContext = createContext<FarmConnectContextValue | null>(null);
@@ -181,7 +215,14 @@ export const FarmConnectProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
   const authenticate = useCallback((token: string, role: UserRole) => {
     localStorage.setItem('farmconnect_access_token', token);
+    setApiHydrated(false);
     setCurrentRole(role);
+    setListings(INITIAL_LISTINGS.map((listing) => ({ ...listing, isOwnedByCurrentFarmer: false })));
+    setBuyerRequests(INITIAL_BUYER_REQUESTS);
+    setBuyerListingOffers([]);
+    setOrders(INITIAL_ORDERS);
+    setProfile({ ...INITIAL_PROFILE, primaryCrops: [], devices: [] });
+    setTransactions([]);
     setAuthToken(token);
   }, []);
 
@@ -368,7 +409,7 @@ export const FarmConnectProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, [authToken, apiHydrated, currentRole, route]);
 
   useEffect(() => {
-    if (!authToken || !apiHydrated || (currentRole !== 'buyer' && currentRole !== 'admin') || route !== '/orders') return;
+    if (!authToken || !apiHydrated || (currentRole !== 'buyer' && currentRole !== 'admin') || (route !== '/orders' && route !== '/marketplace')) return;
     let cancelled = false;
     const refreshBuyerOffers = () => {
       if (document.visibilityState !== 'visible') return;
@@ -392,31 +433,46 @@ export const FarmConnectProvider: React.FC<{ children: React.ReactNode }> = ({ c
                 const acceptedQtl = offers.filter((offer) => offer.status === 'approved')
                   .reduce((total, offer) => total + offer.quantityQtl, 0);
                 const filled = acceptedQtl >= demand.quantityQtl;
+                const remoteStatus: DemandOrder['status'] = demand.status === 'completed'
+                  ? 'completed'
+                  : demand.status === 'transit'
+                    ? 'transit'
+                    : filled ? 'filled' : acceptedQtl > 0 ? 'partly' : 'pending';
                 return {
                   ...existing,
                   offers,
+                  smartMatches: getDemandMatches(demand, listings, demand.matchRequests ?? []),
                   acceptedQtl,
-                  status: (filled ? 'filled' : acceptedQtl > 0 ? 'partly' : 'pending') as DemandOrder['status'],
-                  statusLabel: filled ? 'Filled' : acceptedQtl > 0 ? 'Partly Filled' : 'Pending',
+                  status: remoteStatus,
+                  statusLabel: remoteStatus === 'completed' ? 'Completed' : remoteStatus === 'transit' ? 'In Transit' : filled ? 'Filled' : acceptedQtl > 0 ? 'Partly Filled' : 'Pending',
+                  deliveredViaOtp: Boolean(demand.deliveredViaOtp),
                 };
               }
+              const acceptedQtl = offers.filter((offer) => offer.status === 'approved')
+                .reduce((total, offer) => total + offer.quantityQtl, 0);
+              const filled = acceptedQtl >= demand.quantityQtl;
+              const remoteStatus: DemandOrder['status'] = demand.status === 'completed'
+                ? 'completed'
+                : demand.status === 'transit'
+                  ? 'transit'
+                  : filled ? 'filled' : acceptedQtl > 0 ? 'partly' : 'pending';
               return {
                 id: demand.id,
                 crop: demand.crop,
                 gradeLabel: 'Buyer demand',
                 buyerName: demand.buyerName,
                 deliveryCity: demand.city,
-                status: 'pending' as const,
-                statusLabel: 'Pending',
+                etaLabel: demand.deliveryDeadline ? `Delivery by ${new Date(`${demand.deliveryDeadline}T12:00:00`).toLocaleDateString('en-IN')}` : undefined,
+                status: remoteStatus,
+                statusLabel: remoteStatus === 'completed' ? 'Completed' : remoteStatus === 'transit' ? 'In Transit' : filled ? 'Filled' : acceptedQtl > 0 ? 'Partly Filled' : 'Pending',
                 demandQtl: demand.quantityQtl,
-                acceptedQtl: offers.filter((offer) => offer.status === 'approved')
-                  .reduce((total, offer) => total + offer.quantityQtl, 0),
+                acceptedQtl,
                 pricePerQtl: demand.pricePerQtl,
-                escrowStatus: 'Awaiting farmer offers',
+                escrowStatus: 'Payment integration not configured',
                 offers,
-                smartMatches: [],
+                smartMatches: getDemandMatches(demand, listings, demand.matchRequests ?? []),
                 batchInfo: demand.pickupTiming,
-                deliveredViaOtp: false,
+                deliveredViaOtp: Boolean(demand.deliveredViaOtp),
               };
             });
             const remoteIds = new Set(demands.map((demand) => demand.id));
@@ -428,7 +484,7 @@ export const FarmConnectProvider: React.FC<{ children: React.ReactNode }> = ({ c
     refreshBuyerOffers();
     const timer = window.setInterval(refreshBuyerOffers, 8000);
     return () => { cancelled = true; window.clearInterval(timer); };
-  }, [authToken, apiHydrated, currentRole]);
+  }, [authToken, apiHydrated, currentRole, listings, route]);
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -622,39 +678,17 @@ export const FarmConnectProvider: React.FC<{ children: React.ReactNode }> = ({ c
       gradeLabel: input.gradeLabel || 'Grade A',
       buyerName: `${input.buyerName || 'FreshMart Retail'} • ${input.deliveryCity}`,
       deliveryCity: input.deliveryCity,
+      etaLabel: input.deliveryDeadline ? `Delivery by ${new Date(`${input.deliveryDeadline}T12:00:00`).toLocaleDateString('en-IN')}` : undefined,
       status: 'pending',
       statusLabel: 'Pending',
       demandQtl: input.quantityQtl,
       acceptedQtl: 0,
       pricePerQtl: input.pricePerQtl,
-      escrowStatus: `Escrow Payment: Held (₹${(input.quantityQtl * input.pricePerQtl).toLocaleString('en-IN')})`,
+      escrowStatus: 'Payment integration not configured',
       batchInfo: `Awaiting farmer offers • ${input.deliveryCity}`,
       deliveredViaOtp: false,
       offers: [],
-      smartMatches: [
-        {
-          id: `sm-${Date.now()}-1`,
-          farmerName: 'Prakash Shinde',
-          village: 'Pimpalgaon',
-          distanceKm: 42,
-          matchPercent: 98,
-          gradeLabel: 'Grade A Fit',
-          pricePerQtl: Math.max(100, input.pricePerQtl - 10),
-          rating: '4.9 ★ Reliable',
-          requested: false,
-        },
-        {
-          id: `sm-${Date.now()}-2`,
-          farmerName: 'Ramesh Patel',
-          village: 'Sanwer, Indore',
-          distanceKm: 54,
-          matchPercent: 95,
-          gradeLabel: 'Grade A Fit',
-          pricePerQtl: input.pricePerQtl,
-          rating: '4.8 ★ Reliable',
-          requested: false,
-        },
-      ],
+      smartMatches: getDemandMatches(input, listings),
     };
 
     const newReq: BuyerRequest = {
@@ -665,6 +699,7 @@ export const FarmConnectProvider: React.FC<{ children: React.ReactNode }> = ({ c
       city: input.deliveryCity,
       pricePerQtl: input.pricePerQtl,
       pickupTiming: 'Pickup in 3 Days',
+      deliveryDeadline: input.deliveryDeadline,
       status: 'open',
     };
 
@@ -678,6 +713,7 @@ export const FarmConnectProvider: React.FC<{ children: React.ReactNode }> = ({ c
           city: newReq.city,
           price_per_qtl: newReq.pricePerQtl,
           pickup_timing: newReq.pickupTiming,
+          delivery_deadline: newReq.deliveryDeadline,
         }),
       }, authToken);
       setOrders((prev) => [{ ...newOrder, id: savedDemand.id }, ...prev]);
@@ -687,7 +723,7 @@ export const FarmConnectProvider: React.FC<{ children: React.ReactNode }> = ({ c
       showToast(error instanceof Error ? error.message : 'Could not publish this demand to farmers.');
       return false;
     }
-  }, [authToken, showToast]);
+  }, [authToken, listings, showToast]);
 
   const updateOfferStatus = useCallback(
     async (orderId: string, offerId: string, status: 'approved' | 'rejected') => {
@@ -764,39 +800,78 @@ export const FarmConnectProvider: React.FC<{ children: React.ReactNode }> = ({ c
     [profile.district, profile.fullName]
   );
 
-  const requestSmartMatch = useCallback((orderId: string, matchId: string) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order;
-        return {
-          ...order,
-          smartMatches: order.smartMatches.map((m) =>
-            m.id === matchId ? { ...m, requested: true } : m
-          ),
-        };
-      })
-    );
-  }, []);
+  const requestSmartMatch = useCallback(async (orderId: string, matchId: string): Promise<void> => {
+    const match = orders.find((order) => order.id === orderId)?.smartMatches.find((item) => item.id === matchId);
+    if (!match?.farmerId || !authToken) {
+      showToast('This sample match cannot receive a live offer request.');
+      return;
+    }
+    try {
+      await apiFetch(`/buyer-demands/${encodeURIComponent(orderId)}/match-requests`, {
+        method: 'POST',
+        body: JSON.stringify({ farmer_id: match.farmerId }),
+      }, authToken);
+      setOrders((previous) => previous.map((order) => order.id !== orderId ? order : {
+        ...order,
+        smartMatches: order.smartMatches.map((item) => item.id === matchId ? { ...item, requested: true } : item),
+      }));
+      showToast(`Offer request sent to ${match.farmerName}`);
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Could not send this offer request.');
+    }
+  }, [authToken, orders, showToast]);
 
-  const confirmOrderDeliveryOtp = useCallback((orderId: string, otp: string): boolean => {
-    if (!/^\d{4}$/.test(otp.trim())) {
+  const dispatchBuyerDemand = useCallback(async (orderId: string): Promise<void> => {
+    if (!authToken || !orderId.startsWith('dmd-')) {
+      showToast('Dispatch is available for live buyer demands only.');
+      return;
+    }
+    try {
+      await apiFetch(`/buyer-demands/${encodeURIComponent(orderId)}/dispatch`, { method: 'POST' }, authToken);
+      setOrders((previous) => previous.map((order) => order.id === orderId
+        ? { ...order, status: 'transit', statusLabel: 'In Transit' }
+        : order));
+      showToast('Order marked as dispatched.');
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Could not dispatch this order.');
+    }
+  }, [authToken, showToast]);
+
+  const requestBuyerDeliveryCode = useCallback(async (orderId: string): Promise<string | null> => {
+    if (!authToken || !orderId.startsWith('dmd-')) {
+      showToast('Delivery codes are available for live buyer demands only.');
+      return null;
+    }
+    try {
+      const response = await apiFetch<{ deliveryCode: string }>(
+        `/buyer-demands/${encodeURIComponent(orderId)}/delivery-code`, { method: 'POST' }, authToken
+      );
+      return response.deliveryCode;
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Could not request a delivery code.');
+      return null;
+    }
+  }, [authToken, showToast]);
+
+  const confirmOrderDeliveryOtp = useCallback(async (orderId: string, code: string): Promise<boolean> => {
+    if (!authToken || !orderId.startsWith('dmd-')) {
+      showToast('Delivery codes are available for live buyer demands only.');
       return false;
     }
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== orderId) return order;
-        const escrowAmount = (order.acceptedQtl || order.demandQtl) * order.pricePerQtl;
-        return {
-          ...order,
-          deliveredViaOtp: true,
-          status: 'completed',
-          statusLabel: 'Completed',
-          escrowStatus: `Escrow Payment: Released (₹${escrowAmount.toLocaleString('en-IN')})`,
-        };
-      })
-    );
-    return true;
-  }, []);
+    try {
+      await apiFetch(`/buyer-demands/${encodeURIComponent(orderId)}/confirm-delivery`, {
+        method: 'POST', body: JSON.stringify({ code }),
+      }, authToken);
+      setOrders((previous) => previous.map((order) => order.id === orderId
+        ? { ...order, status: 'completed', statusLabel: 'Completed', deliveredViaOtp: true, escrowStatus: 'Payment integration not configured' }
+        : order));
+      showToast('Delivery confirmed. Payment processing is not configured.');
+      return true;
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Could not confirm delivery.');
+      return false;
+    }
+  }, [authToken, showToast]);
 
   const updateProfile = useCallback((patch: Partial<UserProfile>) => {
     setProfile((prev) => ({ ...prev, ...patch }));
@@ -842,6 +917,8 @@ export const FarmConnectProvider: React.FC<{ children: React.ReactNode }> = ({ c
         updateOfferStatus,
         submitFarmerOfferToOrder,
         requestSmartMatch,
+        dispatchBuyerDemand,
+        requestBuyerDeliveryCode,
         confirmOrderDeliveryOtp,
         profile,
         updateProfile,

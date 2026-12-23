@@ -6,6 +6,7 @@ import { APPROVED_CROPS } from '../data/mockData';
 import { CropName, LanguageCode } from '../types/farmconnect';
 
 const HINDI_COPY: Record<string, string> = {
+  'Phone sign-in': '\u092b\u094b\u0928 \u0938\u093e\u0907\u0928-\u0907\u0928',
   'Farmer Portal': 'किसान पोर्टल',
   Dashboard: 'डैशबोर्ड',
   'Create Listing': 'फसल सूची बनाएं',
@@ -14,12 +15,15 @@ const HINDI_COPY: Record<string, string> = {
   'Toll-free Farmer Desk': 'किसान सहायता हेल्पलाइन',
   'Profile & Account': 'प्रोफ़ाइल और खाता',
   Save: 'सहेजें',
-  'KYC & Bank Verified': 'केवाईसी और बैंक सत्यापित',
+  'Account profile': 'खाता प्रोफ़ाइल',
   'Edit Profile': 'प्रोफ़ाइल संपादित करें',
   'Save Changes': 'बदलाव सहेजें',
-  'Mobile OTP Verified': 'मोबाइल OTP सत्यापित',
-  'Aadhaar e-KYC Verified': 'आधार ई-केवाईसी सत्यापित',
-  'Bank & UPI Linked': 'बैंक और UPI लिंक किए गए',
+  'Identity verification': 'पहचान सत्यापन',
+  'Not configured': 'कॉन्फ़िगर नहीं है',
+  'Payout details': 'भुगतान विवरण',
+  'Payment service not connected': 'भुगतान सेवा जुड़ी नहीं है',
+  'UPI ID saved': 'UPI ID सहेजी गई',
+  'No payout details': 'भुगतान विवरण उपलब्ध नहीं',
   'Personal Information': 'व्यक्तिगत जानकारी',
   'Full name': 'पूरा नाम',
   'Mobile number (OTP Login)': 'मोबाइल नंबर (OTP लॉगिन)',
@@ -32,8 +36,6 @@ const HINDI_COPY: Record<string, string> = {
   'Update profile photo': 'प्रोफ़ाइल फ़ोटो अपडेट करें',
   'Account verification status': 'खाता सत्यापन स्थिति',
   'Mobile bottom navigation': 'मोबाइल नेविगेशन',
-  'ID ending •••• 7834': 'आईडी के अंतिम अंक •••• 7834',
-  'SBI •••• 4812': 'SBI •••• 4812',
   'Farmer Profile': 'किसान प्रोफ़ाइल',
   'Buyer Profile': 'खरीदार प्रोफ़ाइल',
   'Farm location': 'खेत का स्थान',
@@ -61,9 +63,7 @@ const HINDI_COPY: Record<string, string> = {
   Update: 'अपडेट करें',
   Cancel: 'रद्द करें',
   'Security & Account': 'सुरक्षा और खाता',
-  'Two-Step Mobile OTP': 'मोबाइल OTP से दो-चरणीय सुरक्षा',
   'Required for payouts and bank changes': 'निकासी और बैंक बदलाव के लिए आवश्यक',
-  Enabled: 'चालू',
   'Active Devices': 'सक्रिय डिवाइस',
   Manage: 'प्रबंधित करें',
   session: 'सत्र',
@@ -345,8 +345,8 @@ export const ProfileAccountPage: React.FC = () => {
                     role="status"
                     className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container"
                   >
-                    <MaterialIcon name="verified" className="text-[14px]" />
-                    <span className="text-label-sm">{t('KYC & Bank Verified')}</span>
+                    <MaterialIcon name="account_circle" className="text-[14px]" />
+                    <span className="text-label-sm">{t('Account profile')}</span>
                   </span>
                 </div>
                 <p className="font-mono text-mono-md text-light-on-surface-variant mt-0.5">
@@ -385,7 +385,7 @@ export const ProfileAccountPage: React.FC = () => {
               <MaterialIcon name="smartphone" className="text-light-primary text-[24px]" />
               <div>
                 <p className="text-label-md text-light-on-secondary-container font-semibold">
-                  {t('Mobile OTP Verified')}
+                  {t('Phone sign-in')}
                 </p>
                 <p className="text-label-sm text-light-on-secondary-container/90 font-mono">
                   {profile.phone}
@@ -396,20 +396,18 @@ export const ProfileAccountPage: React.FC = () => {
               <MaterialIcon name="badge" className="text-light-primary text-[24px]" />
               <div>
                 <p className="text-label-md text-light-on-secondary-container font-semibold">
-                  {t('Aadhaar e-KYC Verified')}
+                  {t('Identity verification')}
                 </p>
-                <p className="text-label-sm text-light-on-secondary-container/90">
-                  {t('ID ending •••• 7834')}
-                </p>
+                <p className="text-label-sm text-light-on-secondary-container/90">{t('Not configured')}</p>
               </div>
             </div>
             <div className="bg-light-secondary-container/60 border border-light-primary/20 rounded-lg p-4 flex items-center gap-3">
               <MaterialIcon name="account_balance" className="text-light-primary text-[24px]" />
               <div>
                 <p className="text-label-md text-light-on-secondary-container font-semibold">
-                  {t('Bank & UPI Linked')}
+                  {t('Payout details')}
                 </p>
-                <p className="text-label-sm text-light-on-secondary-container/90">{t('SBI •••• 4812')}</p>
+                <p className="text-label-sm text-light-on-secondary-container/90">{t('Payment service not connected')}</p>
               </div>
             </div>
           </section>
@@ -699,7 +697,7 @@ export const ProfileAccountPage: React.FC = () => {
                   <h2 className="font-headline text-title-lg text-light-on-surface">
                     {t('Payment & Payout History')}
                   </h2>
-                  <span className="text-label-sm text-light-primary font-semibold">{t('UPI Active')}</span>
+                  <span className="text-label-sm text-light-on-surface-variant font-semibold">{profile.upiId ? t('UPI ID saved') : t('No payout details')}</span>
                 </div>
 
                 <div className="p-3.5 rounded-md bg-light-secondary-container/60 border border-light-primary/20 flex flex-col gap-3">
@@ -754,7 +752,9 @@ export const ProfileAccountPage: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col divide-y divide-light-surface-container-high">
-                  {transactions.map((tx) => (
+                  {transactions.length === 0 ? (
+                    <p className="py-3 text-body-sm text-light-on-surface-variant">No payout records are available.</p>
+                  ) : transactions.map((tx) => (
                     <div
                       key={tx.id}
                       className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
@@ -785,14 +785,14 @@ export const ProfileAccountPage: React.FC = () => {
                   <div className="p-3.5 rounded-md border border-light-outline-variant/60 flex items-center justify-between gap-3">
                     <div>
                       <p className="text-label-md text-light-on-surface font-semibold">
-                        {t('Two-Step Mobile OTP')}
+                        {t('Phone sign-in')}
                       </p>
                       <p className="text-label-sm text-light-on-surface-variant">
-                        {t('Required for payouts and bank changes')}
+                        {t('Additional identity and payment checks are not configured.')}
                       </p>
                     </div>
                     <span className="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-semibold">
-                      {t('Enabled')}
+                      {t('OTP sign-in')}
                     </span>
                   </div>
 
