@@ -30,6 +30,7 @@ if not DB_PATH.is_absolute():
     DB_PATH = ROOT.parent / DB_PATH
 SECRET_KEY = os.getenv("SECRET_KEY", "")
 OTP_DEV_MODE = os.getenv("OTP_DEV_MODE", "false").lower() == "true"
+DEMO_ROLE_LOGIN_ENABLED = os.getenv("DEMO_ROLE_LOGIN_ENABLED", os.getenv("DEMO_FARMER_ACCOUNTS_ENABLED", "true")).lower() == "true"
 DEV_OTP = os.getenv("DEV_OTP", "4829")
 TOKEN_TTL_SECONDS = int(os.getenv("TOKEN_TTL_SECONDS", "604800"))
 AGMARKNET_API_KEY = os.getenv("AGMARKNET_API_KEY", "").strip()
@@ -161,6 +162,10 @@ class VerifyRequest(BaseModel):
 
 class DemoFarmerLoginRequest(BaseModel):
     account: str = Field(pattern=r"^farmer-[abc]$")
+
+
+class DemoRoleLoginRequest(BaseModel):
+    role: str = Field(pattern=r"^(farmer|buyer|admin)$")
 
 
 class ListingOfferRequest(BaseModel):
@@ -658,7 +663,7 @@ def request_otp(body: OtpRequest) -> dict[str, Any]:
 
 @app.post("/api/auth/demo-farmer-login")
 def demo_farmer_login(body: DemoFarmerLoginRequest) -> dict[str, Any]:
-    if not OTP_DEV_MODE:
+    if not DEMO_ROLE_LOGIN_ENABLED:
         raise HTTPException(status_code=404, detail="Demo farmer accounts are disabled")
     demo_accounts = {
         "farmer-a": {
@@ -689,6 +694,9 @@ def demo_farmer_login(body: DemoFarmerLoginRequest) -> dict[str, Any]:
     account = demo_accounts[body.account]
     user_id = account["id"]
     with database() as db:
+        existing_phone = db.execute("SELECT id FROM users WHERE phone = ?", (account["phone"],)).fetchone()
+        if existing_phone:
+            user_id = existing_phone["id"]
         db.execute(
             "INSERT INTO users(id, phone, role, full_name, created_at) VALUES(?, ?, 'farmer', ?, ?) "
             "ON CONFLICT(id) DO UPDATE SET role='farmer', full_name=excluded.full_name",
@@ -704,58 +712,15 @@ def demo_farmer_login(body: DemoFarmerLoginRequest) -> dict[str, Any]:
             "harvestDate": "2026-12-28", "imageUrl": "/images/potatoes.jpg",
             "isOwnedByCurrentFarmer": True,
         }
-        state = {
-            "language": "en", "currentRole": "farmer", "listings": [listing],
-            "buyerRequests": [], "buyerListingOffers": [], "orders": [], "transactions": [],
-            "profile": {
-                "fullName": account["name"], "phone": f"Demo account {body.account[-1].upper()}",
-                "district": account["district"], "village": account["village"],
-                "pincode": account["pincode"],
-                "avatarUrl": account["avatar"], "farmLocation": account["location"],
-                "farmArea": account["area"], "primaryCrops": account["crops"],
-                "businessName": f"{account['name']} Farm", "deliveryLocations": account["district"],
-                "upiId": "", "bankLabel": "Demo farmer account", "notifOrderAlerts": True,
-                "notifMandiAlerts": True, "devices": [{"id": "demo-device", "label": "Demo login session", "isCurrent": True}],
-            },
-        }
-        db.execute(
-            "INSERT OR IGNORE INTO app_states(user_id, state_json, updated_at) VALUES(?, ?, ?)",
-            (user_id, json.dumps(state, ensure_ascii=False), int(time.time() * 1000)),
-        )
+        # A missing app state makes the frontend initialize the complete starter
+        # experience (sample demands, orders, and profile) for this demo session.
+        # Remove stale blank demo states so older logins don't hide that starter data.
+        db.execute("DELETE FROM app_states WHERE user_id = ?", (user_id,))
         listing["farmerId"] = user_id
         db.execute(
             "INSERT OR IGNORE INTO marketplace_listings(id, farmer_id, listing_json, created_at) VALUES(?, ?, ?, ?)",
             (listing["id"], user_id, json.dumps(listing, ensure_ascii=False), int(time.time() * 1000)),
         )
-        saved = db.execute("SELECT state_json FROM app_states WHERE user_id = ?", (user_id,)).fetchone()
-        saved_state = json.loads(saved["state_json"])
-        saved_profile = saved_state.setdefault("profile", {})
-        saved_profile["fullName"] = account["name"]
-        saved_profile["avatarUrl"] = account["avatar"]
-        saved_profile["pincode"] = account["pincode"]
-        saved_profile["phone"] = f"Demo account {body.account[-1].upper()}"
-        if saved_profile.get("businessName") in {"Ramesh Kumar Farm", "Rishikesh Dev Farm"}:
-            saved_profile["businessName"] = f"{account['name']} Farm"
-        for saved_listing in saved_state.get("listings", []):
-            if isinstance(saved_listing, dict) and saved_listing.get("isOwnedByCurrentFarmer"):
-                saved_listing["farmerName"] = account["name"]
-        db.execute(
-            "UPDATE app_states SET state_json = ?, updated_at = ? WHERE user_id = ?",
-            (json.dumps(saved_state, ensure_ascii=False), int(time.time() * 1000), user_id),
-        )
-        for saved_listing in saved_state.get("listings", []):
-            if isinstance(saved_listing, dict) and saved_listing.get("isOwnedByCurrentFarmer"):
-                row = db.execute(
-                    "SELECT listing_json FROM marketplace_listings WHERE id = ? AND farmer_id = ?",
-                    (saved_listing.get("id"), user_id),
-                ).fetchone()
-                if row:
-                    market_listing = json.loads(row["listing_json"])
-                    market_listing["farmerName"] = account["name"]
-                    db.execute(
-                        "UPDATE marketplace_listings SET listing_json = ? WHERE id = ? AND farmer_id = ?",
-                        (json.dumps(market_listing, ensure_ascii=False), saved_listing["id"], user_id),
-                    )
         user = db.execute("SELECT id, phone, role, full_name FROM users WHERE id = ?", (user_id,)).fetchone()
     return {
         "accessToken": make_token(user_id, "farmer"),
@@ -764,6 +729,31 @@ def demo_farmer_login(body: DemoFarmerLoginRequest) -> dict[str, Any]:
             "id": user["id"], "phone": user["phone"], "role": user["role"],
             "fullName": user["full_name"],
         },
+    }
+
+
+@app.post("/api/auth/demo-role-login")
+def demo_role_login(body: DemoRoleLoginRequest) -> dict[str, Any]:
+    if not DEMO_ROLE_LOGIN_ENABLED:
+        raise HTTPException(status_code=404, detail="Demo accounts are disabled")
+    names = {"farmer": "Demo Farmer", "buyer": "Demo Buyer", "admin": "Demo Administrator"}
+    user_id = f"demo-{body.role}"
+    phone = {"farmer": "0000000001", "buyer": "0000000004", "admin": "0000000005"}[body.role]
+    name = names[body.role]
+    with database() as db:
+        existing_phone = db.execute("SELECT id FROM users WHERE phone = ?", (phone,)).fetchone()
+        if existing_phone:
+            user_id = existing_phone["id"]
+        db.execute(
+            "INSERT INTO users(id, phone, role, full_name, created_at) VALUES(?, ?, ?, ?, ?) "
+            "ON CONFLICT(id) DO UPDATE SET role=excluded.role, full_name=excluded.full_name",
+            (user_id, phone, body.role, name, int(time.time())),
+        )
+        user = db.execute("SELECT id, phone, role, full_name FROM users WHERE id = ?", (user_id,)).fetchone()
+    return {
+        "accessToken": make_token(user_id, body.role),
+        "tokenType": "bearer",
+        "user": {"id": user["id"], "phone": user["phone"], "role": user["role"], "fullName": user["full_name"]},
     }
 
 

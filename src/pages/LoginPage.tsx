@@ -115,6 +115,25 @@ export const LoginPage: React.FC = () => {
     }
   };
 
+  const handleDemoRoleLogin = async () => {
+    setBusy(true);
+    try {
+      const response = await apiFetch<AuthResponse>('/auth/demo-role-login', {
+        method: 'POST',
+        body: JSON.stringify({ role: selectedRole }),
+      });
+      const roleConfig = ROLE_CONFIG[response.user.role];
+      authenticate(response.accessToken, response.user.role);
+      updateProfile({ fullName: response.user.fullName, phone: response.user.phone });
+      showToast(`Signed in as ${response.user.fullName}`);
+      navigate(roleConfig.dest);
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Could not open the demo account.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleSendOtp = async () => {
     const clean = mobile.trim();
     if (!/^\d{10}$/.test(clean)) {
@@ -418,12 +437,14 @@ export const LoginPage: React.FC = () => {
             </div>
           </div>
 
-          {selectedRole === 'farmer' && authMode === 'signin' && (
+          {authMode === 'signin' && (
             <section aria-labelledby="demo-farmers-title" className="rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low p-4">
-              <h2 id="demo-farmers-title" className="text-label-lg font-semibold text-light-on-surface">Sign in as a demo farmer</h2>
-              <p className="mt-1 text-body-sm text-light-on-surface-variant">Each farmer is a separate account and can submit their own quantity against the shared demand.</p>
-              <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {(['farmer-a', 'farmer-b', 'farmer-c'] as const).map((account, index) => (
+              <h2 id="demo-farmers-title" className="text-label-lg font-semibold text-light-on-surface">Demo {selectedRole === 'farmer' ? 'farmer' : selectedRole} account</h2>
+              {selectedRole === 'farmer' ? (
+                <>
+                  <p className="mt-1 text-body-sm text-light-on-surface-variant">Choose Rishikesh, Samir, or Meena to open that farmer account.</p>
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {(['farmer-a', 'farmer-b', 'farmer-c'] as const).map((account, index) => (
                   <button
                     key={account}
                     type="button"
@@ -433,12 +454,26 @@ export const LoginPage: React.FC = () => {
                   >
                     Login as {['Rishikesh Dev', 'Samir Patel', 'Meena Devi'][index]}
                   </button>
-                ))}
-              </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="mt-1 text-body-sm text-light-on-surface-variant">Open the demo {selectedRole} workspace without entering a phone number or OTP.</p>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={handleDemoRoleLogin}
+                    className="mt-3 min-h-[48px] w-full rounded-md bg-light-primary px-3 text-label-md font-semibold text-light-on-primary hover:bg-forest-green/90 disabled:opacity-50 cursor-pointer"
+                  >
+                    Login as Demo {selectedRole === 'admin' ? 'Administrator' : 'Buyer'}
+                  </button>
+                </>
+              )}
             </section>
           )}
 
-          {/* Step 2: Mobile OTP Form */}
+          {/* Phone and OTP remain available for regular sign in and registration. */}
           <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
             {authMode === 'register' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
